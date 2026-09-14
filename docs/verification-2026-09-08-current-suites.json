@@ -1,0 +1,1101 @@
+{
+  "schema": 1,
+  "status": "standalone-suites-passed",
+  "unity": "6000.6.0f1",
+  "head": "bb3e07de85b0414da7a0c108ac4bed8daf2a74e0",
+  "csharpSources": {
+    "Assets\\Runtime\\AssemblyInfo.cs": "46cce05cb12c61d135f5aed845bb0a7e4c8459e758329eae07de92e4f2c845ff",
+    "Assets\\Runtime\\BinaryPatchUtility.cs": "2f6db0b156f17e27a0933b0a115ee6ea207b7a0a925e30cf131b604c30ed094a",
+    "Assets\\Runtime\\Compression.cs": "219f0cb75c791787254f928c2dacb3ff3ee1d36681947ad4273ae6cfa1efc751",
+    "Assets\\Runtime\\CrcAlgorithm.cs": "f44f726fb48d73de6609603d3d46d7a20b3945c4452ae5d9eb08561733c96668",
+    "Assets\\Runtime\\GameEventDTO.cs": "3325946361db23c49a271ede2a0339fe1d3879825c072e0c35684968309bf40f",
+    "Assets\\Runtime\\GameEventsBuffer.cs": "cc71c0f26d1a3ebb61816d2ce0af4c81fd7b895f7efe49db275bba4f0e80d710",
+    "Assets\\Runtime\\GameStateManager.cs": "f080f871868e106c8a98cdde0bedadfcfd4de91673f3b15e250ac7fad2674746",
+    "Assets\\Runtime\\IGameEvent.cs": "7ec76c350e58e7f0daf05d932b06fa20024d29316972ecc60d2dcd79a29bfe7b",
+    "Assets\\Runtime\\IGameEventsBuffer.cs": "0fff8fd5d8540288768a90290a07bf194995859f63b0d4c51e9812b2ba125168",
+    "Assets\\Runtime\\IGameState.cs": "2634727a7e50b03a4e20a1523e3bfc7bd8ccda4940d06a60c477300b3266fe7a",
+    "Assets\\Runtime\\IInputsBuffer.cs": "074408932819ae90ebbf1066900a99c6735d5b22241ef325bc64518e6f5d4d40",
+    "Assets\\Runtime\\INetworkIdManager.cs": "47f2cf39fe6d7b2bf1b0600d07d147f417114de4e21db570fd1fabed5156943f",
+    "Assets\\Runtime\\INetworkStateManager.cs": "e54c5484cffde411017b426db12859bec512bd2d51fc92aa3c8638e58cff245f",
+    "Assets\\Runtime\\InputAdmission.cs": "10200e5bf3a88d24edb876679daf263f24a8c9b71ee615011cd54d9e840a0ee2",
+    "Assets\\Runtime\\InputsBuffer.cs": "9a102f805952e2909a74feb3dabac8e9e5f210e13e686c181bade2a9b41178b2",
+    "Assets\\Runtime\\IPlayerInput.cs": "83dbebdfcd6fe52bf8434e902f36bcf64f09b18830faa70a42284e6be10af388",
+    "Assets\\Runtime\\IStateBuffer.cs": "9bad3e85dcd319c52e1e03d8273daf2713f3c158a756d9f3d8bce26064323162",
+    "Assets\\Runtime\\NetworkId.cs": "71a572e25d9c44641e5a475ec62a7770ce03b170d275c21bd3b0ef6d5f892ad8",
+    "Assets\\Runtime\\NetworkIdManager.cs": "cb3c840825d1177a32bbadfa76f9546c9546e413ec25bd5b8338d002a4faca9c",
+    "Assets\\Runtime\\NetworkStateManager.cs": "8c50d28757d9c8a339c65312ca24efa2a442ee557c30c4317f80865ba927569c",
+    "Assets\\Runtime\\PhysicsManager.cs": "577f965d2a71c17b6bbdbe895aac00ba576fa4626d8689bb477cda5e31c22b17",
+    "Assets\\Runtime\\PhysicsStateDTO.cs": "ea859210362575e7ecf7f27e28c19027ed2e5aaf7a7216f64ab8c61b5995a0fa",
+    "Assets\\Runtime\\PlayerInputDTO.cs": "4f9bd595c127950b6f6377b05cec888bcf296b9f9995ca63eea555e78db704d9",
+    "Assets\\Runtime\\PlayerInputsDTO.cs": "32f3bdb24fd4456943cdae7c40bb1d7c351eb4c4508436066231d92b5ca0b8f9",
+    "Assets\\Runtime\\RandomManager.cs": "fbe214a723f0809f4d279d5d044fc933aac9cfc31545de2cfd6a43ad53c6bf8f",
+    "Assets\\Runtime\\RigidBodyStateDTO.cs": "a7b17c63b93f294b0bc1ecec97ec917a48f8b23f565215d577190bef180859d7",
+    "Assets\\Runtime\\RPCQueueJob.cs": "e75fb4694a6b1c5716ce1e3efc4de01431ec61a1d5f9b6846ac2114d89742156",
+    "Assets\\Runtime\\SerializePropertyDrawer.cs": "7267af711338a991193873b39a38982a85d3360d6c26416b5f4cf2316d988558",
+    "Assets\\Runtime\\SimulationLimits.cs": "0cda70a8f59a955cd9a57ad563aec3425fb8b731b8635cc021a3076684c1f92a",
+    "Assets\\Runtime\\SortedDefaultDict.cs": "909816a3cc7243e8478593211978696e0be5cfd76048b6b0b7c84e40df51111e",
+    "Assets\\Runtime\\StateBuffer.cs": "d253a0ee7166b9b3c4918caac8939dff56835cd1459396c77b1835a977f43f84",
+    "Assets\\Runtime\\StateFrameDeltaDTO.cs": "1380136b9cce132d21c3753efe9861137417b9aa07f7f01192c4c47a2c1bac0a",
+    "Assets\\Runtime\\StateFrameDTO.cs": "89b5013607731f7a2fe9c1732db43d44905888038c84f14814e8d20f9766e73b",
+    "Assets\\Runtime\\TypeStore.cs": "8cdbaf480831c632fbfa481ba30f59f06c02cc86d6e8b19dc0a8b034bc1922e4",
+    "Assets\\Tests\\CompressionTests.cs": "29243689ef0b15f8f19c3bd589f1c9c4ca35eb86b95babe0a9dc21b3d889584f",
+    "Assets\\Tests\\GameEventsBufferTests.cs": "c80de02a9d062e1aa7c8abdd0580138f1975a908729b2ddbd8424f64626dd858",
+    "Assets\\Tests\\GameStateManagerClientServerTests.cs": "b0e97c80c8033acf109cc71e165e4b6b4cdc82d8b0392a2b52ba21e8b6c1faed",
+    "Assets\\Tests\\GameStateManagerTests.cs": "d7f67cdd3d68c9cf42b08b7d99a88d3b1c697c3e9667ac71129a638222bec3f1",
+    "Assets\\Tests\\HardeningTests.cs": "b168cd20df933b66d45fb2b00d1136e0948ab8810a8df167ca78d3b6dc87aee6",
+    "Assets\\Tests\\InputsBufferTests.cs": "2fddd3d3332445920422873e74e58ea2c4ba267fcbde86995b607fbc75b9268e",
+    "Assets\\Tests\\Mocks.cs": "3de2ad0e1fe580359b21d960fe53b2e17511e8bef6699eedeff6d33a2d2fb268",
+    "Assets\\Tests\\NetworkIdManagerTests.cs": "cd2ec7661210e059872f152ebf0f5a8fc5a30f2fc91c9d6d0aaea1a44a50425b",
+    "Assets\\Tests\\NetworkIdTests.cs": "aa69df7f1cf02ef6e2dc36bab05d590f9cc46cf8477b668c125be930c071d6e7",
+    "Assets\\Tests\\NetworkStateManagerTests.cs": "73ad8377857e3429668afd88704c3bc23622f88dd7517b80493b4842d874b7c9",
+    "Assets\\Tests\\PhysicsManagerTests.cs": "967df54a98f2feec53c3c77493756b18117c94c1c2ec074d7ed5fd0b56583ef8",
+    "Assets\\Tests\\PhysicsStateDTOTests.cs": "0e8e8a358b81b2cf5b598bec40f0e34fb3d7023b3521318e22f4b9380433acf3",
+    "Assets\\Tests\\PlayerInputDTOTests.cs": "c9eda07af5f9825f5cd0663b441dd6588071437cd13805899214e21eb3dcc1f4",
+    "Assets\\Tests\\PlayerInputsDTOTests.cs": "971facec7d42fafa6118383b0cf26a689be58d4fadbfda68f42ad7944937ed7a",
+    "Assets\\Tests\\RandomManagerTests.cs": "b624c2501eacc7856b79a01d1c63b873d0cbf60607b23d7a0ec58f79a0e8626a",
+    "Assets\\Tests\\RigidBodyStateDTOTests.cs": "dca6cdc7ca5948d4bd484a981946cde361912e55b17c9b0c5af7b224d211afc9",
+    "Assets\\Tests\\StateBufferTests.cs": "c7d98393a190546058db5f8cb765a689d2a2361cec93f30d00a558db39dfd215",
+    "Assets\\Tests\\StateFrameDeltaDTOTests.cs": "aff42b6ea060ad85f77e34d4b909d1dc3c3640829dba69caa6c42f2462df136c",
+    "Assets\\Tests\\StateFrameDTOTests.cs": "7c76620039ea8511fe85f8d89284c899923330103d7363a4d0cd7174e236d3d4",
+    "Assets\\Tests\\TypeStoreTests.cs": "abc4449d2fc337d7b73c2738c9f2aa8646ade5537555da1f014e58a5110dc49e",
+    "Assets\\Tests\\VerificationResults.cs": "827c0aa998b166bc6ffaa947fb9dd5636adc8c5f4e6b66fe64abe955cedcf18e",
+    "Assets\\Tests\\PlayMode\\IntegrationTests.cs": "e205535c33828e51f2c0c28f782c68e779b3938507dff9c73edaee98add43497"
+  },
+  "suites": {
+    "editmode": {
+      "job": "38fef4aa1d1d4af7b4bc965f5ca7bdae",
+      "summary": {
+        "total": 164,
+        "passed": 164,
+        "failed": 0,
+        "skipped": 0,
+        "durationSeconds": 16.1966268,
+        "resultState": "Passed"
+      },
+      "sha256": "b6c035e2ecb27e77175007af74fe4443ecb52403e4bbc060eaad72bf34a13834",
+      "leaves": [
+        {
+          "fullName": "NSM.Tests.CompressionTests.CompressAndDecompress_ValidInput_ReturnsOriginalInput",
+          "state": "Passed",
+          "durationSeconds": 0.0181776,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.CompressionTests.CompressBytes_ValidInput_ReturnsCompressedBytes",
+          "state": "Passed",
+          "durationSeconds": 0.0067289,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.CompressionTests.DecompressBytes_InvalidCompressedInput_ThrowsInvalidDataException",
+          "state": "Passed",
+          "durationSeconds": 0.0019329,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.CompressionTests.DecompressBytes_ValidCompressedInput_ReturnsOriginalBytes",
+          "state": "Passed",
+          "durationSeconds": 0.0012153,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.GameEventsBufferTests.Indexer_Get_ReturnsEmptyHashSetWhenNoEvents",
+          "state": "Passed",
+          "durationSeconds": 0.0040307,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.GameEventsBufferTests.Indexer_Get_ReturnsStoredEvents",
+          "state": "Passed",
+          "durationSeconds": 0.0022179,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.GameEventsBufferTests.Indexer_Set_StoresEvents",
+          "state": "Passed",
+          "durationSeconds": 0.0003843,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.GameEventsBufferTests.Vacuum_DoesNotRemoveNonEmptyEventLists",
+          "state": "Passed",
+          "durationSeconds": 0.0015591,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.GameEventsBufferTests.Vacuum_RemovesEmptyEventLists",
+          "state": "Passed",
+          "durationSeconds": 0.0011913,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.GameStateManagerClientServerTests.AllInputsDelayedOutOfOrderTest",
+          "state": "Passed",
+          "durationSeconds": 0.1881861,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.GameStateManagerClientServerTests.BasicSetupTest",
+          "state": "Passed",
+          "durationSeconds": 0.0016608,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.GameStateManagerClientServerTests.ClientAndServerRunningInSyncTest",
+          "state": "Passed",
+          "durationSeconds": 0.002954,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.GameStateManagerClientServerTests.DelayedClientInputTest",
+          "state": "Passed",
+          "durationSeconds": 0.0070137,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.GameStateManagerClientServerTests.DelayedOutOfOrderClientInputTest",
+          "state": "Passed",
+          "durationSeconds": 0.0057498,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.GameStateManagerClientServerTests.DelayedServerToClientInputTest",
+          "state": "Passed",
+          "durationSeconds": 0.0044161,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.GameStateManagerClientServerTests.FirstFewFramesTest",
+          "state": "Passed",
+          "durationSeconds": 0.0041234,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.GameStateManagerClientServerTests.FullStateSyncTest",
+          "state": "Passed",
+          "durationSeconds": 0.0263797,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.GameStateManagerClientServerTests.GameEventTest",
+          "state": "Passed",
+          "durationSeconds": 0.0059962,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.GameStateManagerClientServerTests.RollbackShouldInvokeCallbackForAppliedEventEvenWhenEventIsRemovedFromBufferLater",
+          "state": "Passed",
+          "durationSeconds": 0.0301756,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.GameStateManagerTests.AdvanceTime_IncrementsTicksCorrectly",
+          "state": "Passed",
+          "durationSeconds": 0.008819,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.GameStateManagerTests.CaptureInitialFrame_CapturesCorrectState",
+          "state": "Passed",
+          "durationSeconds": 0.0126793,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.GameStateManagerTests.CaptureInitialFrame_FailFrameCaptureWithoutTypeStoreInit",
+          "state": "Passed",
+          "durationSeconds": 0.0016614,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.GameStateManagerTests.Constructor_InitializesCorrectly",
+          "state": "Passed",
+          "durationSeconds": 0.0013325,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.GameStateManagerTests.Constructor_ThrowsException_WhenGameEventsBufferIsNull",
+          "state": "Passed",
+          "durationSeconds": 0.0010088,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.GameStateManagerTests.Constructor_ThrowsException_WhenNetworkStateManagerIsNull",
+          "state": "Passed",
+          "durationSeconds": 0.0007989,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.GameStateManagerTests.GetMinimalInputsDiffForCurrentFrame_CallsInputsBufferCorrectly",
+          "state": "Passed",
+          "durationSeconds": 0.0077239,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.GameStateManagerTests.PlayerInputsReceived_SetsInputsCorrectly",
+          "state": "Passed",
+          "durationSeconds": 0.0015724,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.HardeningTests.AdmissionReplayBudgetAccountsForBothRewindAndForwardWork",
+          "state": "Passed",
+          "durationSeconds": 0.0099369,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.HardeningTests.ClientPredictionNeverConfirmsIrreversibleEffects",
+          "state": "Passed",
+          "durationSeconds": 0.0068689,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.HardeningTests.CorruptDeltaIsDistinguishedFromConsumerCallbackFailure",
+          "state": "Passed",
+          "durationSeconds": 0.0147483,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.HardeningTests.DeltaUsesLastReceivedAuthorityEvenAfterLateInputRewritesHistory",
+          "state": "Passed",
+          "durationSeconds": 0.0047746,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.HardeningTests.DisconnectRevokesEveryOwnedSeat",
+          "state": "Passed",
+          "durationSeconds": 0.0022003,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.HardeningTests.DuplicateInputsRemainRejectedAcrossUpdates",
+          "state": "Passed",
+          "durationSeconds": 0.0011475,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.HardeningTests.EventWireCountsCannotDriveUnboundedLoops(-1)",
+          "state": "Passed",
+          "durationSeconds": 0.0041205,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.HardeningTests.EventWireCountsCannotDriveUnboundedLoops(65537)",
+          "state": "Passed",
+          "durationSeconds": 0.0002951,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.HardeningTests.EveryAuthoritativeRpcRequiresTheServer",
+          "state": "Passed",
+          "durationSeconds": 0.0023008,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.HardeningTests.ForwardedInputsAndEventsCannotExtendPredictionBeyondAuthorityWindow",
+          "state": "Passed",
+          "durationSeconds": 0.0028048,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.HardeningTests.FreshBaselineRecoverySkipsLostHistoryWithoutInventingConfirmedEffects",
+          "state": "Passed",
+          "durationSeconds": 0.0068521,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.HardeningTests.HistoriesStayBoundedDuringLongSessionAndConfirmationIsOnceOnly",
+          "state": "Passed",
+          "durationSeconds": 0.160672,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.HardeningTests.InputBurstsWaitAcrossUpdatesWithoutExceedingPeerWorkQuota",
+          "state": "Passed",
+          "durationSeconds": 0.0105027,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.HardeningTests.InputPacketRoundTripSupportsAll256PlayerIdsAndClearsReusedReceiver",
+          "state": "Passed",
+          "durationSeconds": 0.0147937,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.HardeningTests.InputPayloadRejectsOversizedLengthAndTrailingBytes(1025)",
+          "state": "Passed",
+          "durationSeconds": 0.0020227,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.HardeningTests.InputPayloadRejectsOversizedLengthAndTrailingBytes(2)",
+          "state": "Passed",
+          "durationSeconds": 0.001112,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.HardeningTests.InvalidAndOverflowingTicksAreRejected(int.MinValue)",
+          "state": "Passed",
+          "durationSeconds": 0.0003816,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.HardeningTests.InvalidAndOverflowingTicksAreRejected(-1)",
+          "state": "Passed",
+          "durationSeconds": 0.0002206,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.HardeningTests.InvalidAndOverflowingTicksAreRejected(0)",
+          "state": "Passed",
+          "durationSeconds": 0.0002864,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.HardeningTests.InvalidAndOverflowingTicksAreRejected(19)",
+          "state": "Passed",
+          "durationSeconds": 0.0002732,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.HardeningTests.InvalidAndOverflowingTicksAreRejected(int.MaxValue)",
+          "state": "Passed",
+          "durationSeconds": 0.0003723,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.HardeningTests.InvalidClockOffsetsAreRejected(double.NaN)",
+          "state": "Passed",
+          "durationSeconds": 0.000862,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.HardeningTests.InvalidClockOffsetsAreRejected(double.PositiveInfinity)",
+          "state": "Passed",
+          "durationSeconds": 0.0004031,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.HardeningTests.InvalidClockOffsetsAreRejected(-1.0d)",
+          "state": "Passed",
+          "durationSeconds": 0.0002774,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.HardeningTests.InvalidRequestsAlsoConsumeRateBudget",
+          "state": "Passed",
+          "durationSeconds": 0.000425,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.HardeningTests.LagCompensationUsesSimulationSecondsInsteadOfNgoTickRate(0.1d,0.02d,5)",
+          "state": "Passed",
+          "durationSeconds": 0.0006613,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.HardeningTests.LagCompensationUsesSimulationSecondsInsteadOfNgoTickRate(0.1d,0.01d,10)",
+          "state": "Passed",
+          "durationSeconds": 0.0002655,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.HardeningTests.LagCompensationUsesSimulationSecondsInsteadOfNgoTickRate(0.0d,0.02d,0)",
+          "state": "Passed",
+          "durationSeconds": 0.00023,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.HardeningTests.MalformedInputPacketsRejectOversizedCountsAndDuplicateIds(False)",
+          "state": "Passed",
+          "durationSeconds": 0.001258,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.HardeningTests.MalformedInputPacketsRejectOversizedCountsAndDuplicateIds(True)",
+          "state": "Passed",
+          "durationSeconds": 0.000967,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.HardeningTests.MissingAndThrowingValueValidatorsFailClosed",
+          "state": "Passed",
+          "durationSeconds": 0.0008469,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.HardeningTests.MissingRecoveryHandlerFailsExplicitlyAndClearsReplayContext",
+          "state": "Passed",
+          "durationSeconds": 0.0024865,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.HardeningTests.MixedValidAndInvalidBatchDoesNotPartiallyReservePlayers",
+          "state": "Passed",
+          "durationSeconds": 0.0006184,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.HardeningTests.MultipleSeatsForOneConnectionAreSupported",
+          "state": "Passed",
+          "durationSeconds": 0.0006231,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.HardeningTests.PerPeerQueueCapacityIsValidated(0)",
+          "state": "Passed",
+          "durationSeconds": 0.0006638,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.HardeningTests.PerPeerQueueCapacityIsValidated(4097)",
+          "state": "Passed",
+          "durationSeconds": 0.000291,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.HardeningTests.PredictionRetainsLatestInputBeforePruningBoundary",
+          "state": "Passed",
+          "durationSeconds": 0.0047902,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.HardeningTests.QueueLimitsBoundOnePeerAndAggregateBacklog",
+          "state": "Passed",
+          "durationSeconds": 0.002056,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.HardeningTests.RepeatedReplayUndoesTheEventsActuallyAppliedOnPreviousReplay",
+          "state": "Passed",
+          "durationSeconds": 0.0049767,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.HardeningTests.ReplayFlagCoversForwardSimulationAndCleansUpAfterException",
+          "state": "Passed",
+          "durationSeconds": 0.0035525,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.HardeningTests.SimulationFaultStopsLaterTicksAndReportsOnlyOnce",
+          "state": "Passed",
+          "durationSeconds": 0.0142326,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.HardeningTests.SnapshotAtRetainedBoundaryIsIgnoredWithoutRewindingBeforeHistory",
+          "state": "Passed",
+          "durationSeconds": 0.0091931,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.HardeningTests.SnapshotReconciliationRestoresStateAndReplaysOnlyFollowingFrames(0,False)",
+          "state": "Passed",
+          "durationSeconds": 0.0025967,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.HardeningTests.SnapshotReconciliationRestoresStateAndReplaysOnlyFollowingFrames(0,True)",
+          "state": "Passed",
+          "durationSeconds": 0.0017383,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.HardeningTests.SnapshotReconciliationRestoresStateAndReplaysOnlyFollowingFrames(5,False)",
+          "state": "Passed",
+          "durationSeconds": 0.001979,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.HardeningTests.SnapshotReconciliationRestoresStateAndReplaysOnlyFollowingFrames(5,True)",
+          "state": "Passed",
+          "durationSeconds": 0.0025302,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.HardeningTests.SnapshotReconciliationRestoresStateAndReplaysOnlyFollowingFrames(10,False)",
+          "state": "Passed",
+          "durationSeconds": 0.0039603,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.HardeningTests.SnapshotReconciliationRestoresStateAndReplaysOnlyFollowingFrames(10,True)",
+          "state": "Passed",
+          "durationSeconds": 0.0046135,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.HardeningTests.StaleSnapshotsDoNotReplaceNewerAuthority",
+          "state": "Passed",
+          "durationSeconds": 0.0034532,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.HardeningTests.TruncatedInputPayloadIsRejectedBeforeAdmission",
+          "state": "Passed",
+          "durationSeconds": 0.0016777,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.HardeningTests.UnknownPlayersAndForeignSeatsAreRejected",
+          "state": "Passed",
+          "durationSeconds": 0.0004048,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.InputsBufferTests.GetInputsForTick_ReturnsExpectedInputs",
+          "state": "Passed",
+          "durationSeconds": 0.0018444,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.InputsBufferTests.GetMinimalInputsDiff_ReturnsChangedInputs",
+          "state": "Passed",
+          "durationSeconds": 0.0023402,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.InputsBufferTests.PredictInput_NoAuthoritativeInput_ReturnsBlankInput",
+          "state": "Passed",
+          "durationSeconds": 0.0010385,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.InputsBufferTests.PredictInput_ReturnsLastAuthoritativeInput",
+          "state": "Passed",
+          "durationSeconds": 0.0019361,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.InputsBufferTests.SetLocalInputs_SetsInputsCorrectly",
+          "state": "Passed",
+          "durationSeconds": 0.0008255,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.InputsBufferTests.SetPlayerInputsAtTick_SetsInputsCorrectly",
+          "state": "Passed",
+          "durationSeconds": 0.0006861,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.NetworkIdManagerTests.GetAllNetworkIdGameObjects_ShouldReturnAllRegisteredGameObjects",
+          "state": "Passed",
+          "durationSeconds": 0.0072973,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.NetworkIdManagerTests.RegisterGameObject_ShouldAssignNetworkIdAndCacheGameObject",
+          "state": "Passed",
+          "durationSeconds": 0.001377,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.NetworkIdManagerTests.ReleaseNetworkId_ShouldReleaseReservedId",
+          "state": "Passed",
+          "durationSeconds": 0.0012516,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.NetworkIdManagerTests.ReserveNetworkId_ShouldReturnUniqueId",
+          "state": "Passed",
+          "durationSeconds": 0.0008963,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.NetworkIdManagerTests.Reset_ShouldResetNetworkIdCaches",
+          "state": "Passed",
+          "durationSeconds": 0.0024501,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.NetworkIdManagerTests.SetupInitialNetworkIds_ShouldResetAndSetupNetworkIds",
+          "state": "Passed",
+          "durationSeconds": 0.0083404,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.NetworkIdManagerTests.SetupInitialNetworkIds_ShouldResetAndSetupNetworkIdsIncludingRootObjects",
+          "state": "Passed",
+          "durationSeconds": 0.003839,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.NetworkIdTests.CanSetNetworkId",
+          "state": "Passed",
+          "durationSeconds": 0.0010241,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.NetworkIdTests.DefaultNetworkIdIsZero",
+          "state": "Passed",
+          "durationSeconds": 0.0006855,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.NetworkStateManagerTests.ApplyEvents_DoesNotRaiseOnApplyEventsWithEmptySet",
+          "state": "Passed",
+          "durationSeconds": 0.0070232,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.NetworkStateManagerTests.ApplyEvents_RaisesOnApplyEvents",
+          "state": "Passed",
+          "durationSeconds": 0.0043592,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.NetworkStateManagerTests.ApplyInputs_DoesNotRaiseOnApplyInputsWithEmptySet",
+          "state": "Passed",
+          "durationSeconds": 0.0025805,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.NetworkStateManagerTests.ApplyInputs_RaisesOnApplyInputs",
+          "state": "Passed",
+          "durationSeconds": 0.0012413,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.NetworkStateManagerTests.ApplyState_RaisesOnApplyState",
+          "state": "Passed",
+          "durationSeconds": 0.00458,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.NetworkStateManagerTests.GetGameState_RaisesOnGetGameState",
+          "state": "Passed",
+          "durationSeconds": 0.0042815,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.NetworkStateManagerTests.GetInputs_RaisesOnGetInputs",
+          "state": "Passed",
+          "durationSeconds": 0.003049,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.NetworkStateManagerTests.PostPhysicsFrameUpdate_RaisesOnPostPhysicsFrameUpdate",
+          "state": "Passed",
+          "durationSeconds": 0.0025442,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.NetworkStateManagerTests.PredictInputForPlayer_CallsGameStateManager",
+          "state": "Passed",
+          "durationSeconds": 0.0012564,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.NetworkStateManagerTests.PredictInputForPlayer_NoPreviousInput_ReturnsBlankInput",
+          "state": "Passed",
+          "durationSeconds": 0.0011247,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.NetworkStateManagerTests.PrePhysicsFrameUpdate_RaisesOnPrePhysicsFrameUpdate",
+          "state": "Passed",
+          "durationSeconds": 0.0030946,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.NetworkStateManagerTests.RemoveEventAtTick_CallsGameStateManager",
+          "state": "Passed",
+          "durationSeconds": 0.0025027,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.NetworkStateManagerTests.RemoveEventAtTick_IsNotHost_DoesNotCallGameStateManager",
+          "state": "Passed",
+          "durationSeconds": 0.0021609,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.NetworkStateManagerTests.RollbackEvents_DoesNotRaiseOnRollbackEventsWhenNoEvents",
+          "state": "Passed",
+          "durationSeconds": 0.0034449,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.NetworkStateManagerTests.RollbackEvents_RaisesOnRollbackEvents",
+          "state": "Passed",
+          "durationSeconds": 0.0010562,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.NetworkStateManagerTests.ScheduleGameEvent_IsHost_CallsGameStateManager",
+          "state": "Passed",
+          "durationSeconds": 0.0023926,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.NetworkStateManagerTests.ScheduleGameEvent_IsNotHost_DoesNotCallGameStateManager",
+          "state": "Passed",
+          "durationSeconds": 0.0009128,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.NetworkStateManagerTests.StateBuffer_OverwritingAuthoritativeFrame_ReplacesFrame",
+          "state": "Passed",
+          "durationSeconds": 0.0018434,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.PhysicsManagerTests.ApplyPhysicsState_AppliesStateToExistingGameObject",
+          "state": "Passed",
+          "durationSeconds": 0.0047592,
+          "message": ""
+        },
+        {
+          "fullName": "NSM.Tests.PhysicsManagerTests.ApplyPhysicsState_LogsErrorIfGameObjectDoesNotExist",
+          "state": "Passed",
+          "durationSeconds": 0.0023258,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.PhysicsManagerTests.GetNetworkedRigidbodies_ReturnsAllRigidbodies",
+          "state": "Passed",
+          "durationSeconds": 0.0012876,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.PhysicsManagerTests.InitPhysics_SetsCorrectPhysicsSettings",
+          "state": "Passed",
+          "durationSeconds": 0.0005305,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.PhysicsManagerTests.SimulatePhysics_CallsPhysicsSimulateWithDeltaTime",
+          "state": "Passed",
+          "durationSeconds": 0.0027525,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.PhysicsManagerTests.SyncTransforms_CallsPhysicsSyncTransforms",
+          "state": "Passed",
+          "durationSeconds": 0.0006074,
+          "message": ""
+        },
+        {
+          "fullName": "NSM.Tests.PhysicsStateDTOTests.TakeSnapshot_ShouldHandleEmptyList",
+          "state": "Passed",
+          "durationSeconds": 0.0003486,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.PhysicsStateDTOTests.TakeSnapshot_ShouldNotAddRigidbodyWithoutNetworkId",
+          "state": "Passed",
+          "durationSeconds": 0.0024568,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.PhysicsStateDTOTests.TakeSnapshot_ShouldPopulateRigidBodyStates_WhenRigidbodyHasNetworkId",
+          "state": "Passed",
+          "durationSeconds": 0.0009463,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.PlayerInputDTOTests.PlayerInputDTO_CreatesInstanceWithCorrectType",
+          "state": "Passed",
+          "durationSeconds": 0.0004584,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.PlayerInputDTOTests.PlayerInputDTO_WithInput_AssignsInputCorrectly",
+          "state": "Passed",
+          "durationSeconds": 0.0004239,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.PlayerInputDTOTests.PlayerInputDTO_WithoutInput_DoesNotInitializeInput",
+          "state": "Passed",
+          "durationSeconds": 0.0005374,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.PlayerInputsDTOTests.PlayerInputs_Get_WhenNotInitialized_ShouldReturnEmptyDictionary",
+          "state": "Passed",
+          "durationSeconds": 0.0004829,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.PlayerInputsDTOTests.PlayerInputs_Set_ShouldOverridePreviousDictionary",
+          "state": "Passed",
+          "durationSeconds": 0.0004014,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.PlayerInputsDTOTests.PlayerInputs_SetAndGet_ShouldReturnSetDictionary",
+          "state": "Passed",
+          "durationSeconds": 0.0004408,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.RandomManagerTests.GetRandomNext_ShouldReturnRandomNumber",
+          "state": "Passed",
+          "durationSeconds": 0.0004679,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.RandomManagerTests.GetRandomNext_ShouldThrowExceptionIfNotInitialized",
+          "state": "Passed",
+          "durationSeconds": 0.0007592,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.RandomManagerTests.GetRandomRange_Float_ShouldReturnRandomNumberInRange",
+          "state": "Passed",
+          "durationSeconds": 0.0011347,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.RandomManagerTests.GetRandomRange_Float_ShouldThrowExceptionIfNotInitialized",
+          "state": "Passed",
+          "durationSeconds": 0.0005273,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.RandomManagerTests.GetRandomRange_Int_ShouldReturnRandomNumberInRange",
+          "state": "Passed",
+          "durationSeconds": 0.0005238,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.RandomManagerTests.GetRandomRange_Int_ShouldThrowExceptionIfNotInitialized",
+          "state": "Passed",
+          "durationSeconds": 0.0007581,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.RandomManagerTests.RandomNumbers_ShouldBeDeterministic",
+          "state": "Passed",
+          "durationSeconds": 0.0004212,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.RandomManagerTests.RandomRanges_ShouldBeDeterministic",
+          "state": "Passed",
+          "durationSeconds": 0.0011209,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.RandomManagerTests.ResetRandom_ShouldInitializeRandom",
+          "state": "Passed",
+          "durationSeconds": 0.0017303,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.RigidBodyStateDTOTests.ApplyState_SetsRigidbodyPropertiesForNonSleepingBody",
+          "state": "Passed",
+          "durationSeconds": 0.0022757,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.RigidBodyStateDTOTests.ApplyState_SetsRigidbodyPropertiesForSleepingBody",
+          "state": "Passed",
+          "durationSeconds": 0.0015689,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.RigidBodyStateDTOTests.ApplyState_WakesUpRigidbodyIfNotSleeping",
+          "state": "Passed",
+          "durationSeconds": 0.0009001,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.RigidBodyStateDTOTests.Constructor_HandlesMissingNetworkIdComponent",
+          "state": "Passed",
+          "durationSeconds": 0.002468,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.RigidBodyStateDTOTests.Constructor_SetsPropertiesFromRigidbody",
+          "state": "Passed",
+          "durationSeconds": 0.0009026,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.RigidBodyStateDTOTests.Constructor_SetsPropertiesFromSleepingRigidbody",
+          "state": "Passed",
+          "durationSeconds": 0.0008634,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.StateBufferTests.Indexer_Get_NegativeIndex_LogsWarningAndThrowsKeyNotFoundException",
+          "state": "Passed",
+          "durationSeconds": 0.0015804,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.StateBufferTests.Indexer_Set_NegativeIndex_LogsWarning",
+          "state": "Passed",
+          "durationSeconds": 0.0011251,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.StateBufferTests.Indexer_Set_OverwriteAuthoritativeFrame_LogsWarning",
+          "state": "Passed",
+          "durationSeconds": 0.0009966,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.StateFrameDeltaDTOTests.ApplyTo_InvalidCrc_ThrowsException",
+          "state": "Passed",
+          "durationSeconds": 0.0016583,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.StateFrameDeltaDTOTests.ApplyTo_ValidBaseState_AppliesPatchCorrectly",
+          "state": "Passed",
+          "durationSeconds": 0.0014032,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.StateFrameDeltaDTOTests.Constructor_EmptyState_CreatesEmptyStateDiffBytes",
+          "state": "Passed",
+          "durationSeconds": 0.0003648,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.StateFrameDeltaDTOTests.Constructor_WithBaseAndTargetStates_CreatesStateDiffBytes",
+          "state": "Passed",
+          "durationSeconds": 0.0006209,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.StateFrameDTOTests.Clone_ReturnsCorrectCopy",
+          "state": "Passed",
+          "durationSeconds": 0.0008163,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.StateFrameDTOTests.GameState_Getter_ReturnsCorrectGameState",
+          "state": "Passed",
+          "durationSeconds": 0.0004326,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.StateFrameDTOTests.GameState_Setter_SetsCorrectly",
+          "state": "Passed",
+          "durationSeconds": 0.0004855,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.StateFrameDTOTests.GameState_Setter_WhenAuthoritative_LogsError",
+          "state": "Passed",
+          "durationSeconds": 0.0012522,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.StateFrameDTOTests.GetBinaryRepresentation_ReturnsNonNullByteArray",
+          "state": "Passed",
+          "durationSeconds": 0.0004772,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.StateFrameDTOTests.RestoreFromBinaryRepresentation_SetsPropertiesCorrectly",
+          "state": "Passed",
+          "durationSeconds": 0.0005683,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.TypeStoreTests.CreateBlankGameState_ReturnsInstance",
+          "state": "Passed",
+          "durationSeconds": 0.0004077,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.TypeStoreTests.CreateBlankPlayerInput_ReturnsInstance",
+          "state": "Passed",
+          "durationSeconds": 0.0004017,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.TypeStoreTests.GameEventType_SetInvalidType_ThrowsException",
+          "state": "Passed",
+          "durationSeconds": 0.0007052,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.TypeStoreTests.GameEventType_SetValidType_Success",
+          "state": "Passed",
+          "durationSeconds": 0.0005101,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.TypeStoreTests.GameStateType_SetInvalidType_ThrowsException",
+          "state": "Passed",
+          "durationSeconds": 0.0006122,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.TypeStoreTests.GameStateType_SetValidType_Success",
+          "state": "Passed",
+          "durationSeconds": 0.0003357,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.TypeStoreTests.PlayerInputType_SetInvalidType_ThrowsException",
+          "state": "Passed",
+          "durationSeconds": 0.0006067,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.TypeStoreTests.PlayerInputType_SetValidType_Success",
+          "state": "Passed",
+          "durationSeconds": 0.0003336,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.TypeStoreTests.ResetTypeStore_ResetsSingletonInstance",
+          "state": "Passed",
+          "durationSeconds": 0.0008243,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.TypeStoreTests.SingletonInstance_ReturnsSameInstance",
+          "state": "Passed",
+          "durationSeconds": 0.0005524,
+          "message": null
+        }
+      ]
+    },
+    "playmode": {
+      "job": "86740241aa5b49eabeb3f0b39e221a15",
+      "summary": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0,
+        "durationSeconds": 1.6360381,
+        "resultState": "Passed"
+      },
+      "sha256": "659a561378ed1354c874a23f0514cc13e7f59ecfb5fa1283f3aaf5d7a2680753",
+      "leaves": [
+        {
+          "fullName": "NSM.Tests.IntegrationTests.RemoteInputRpcEnforcesOwnershipValuesAndDuplicateTicks",
+          "state": "Passed",
+          "durationSeconds": 0.6007317,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.IntegrationTests.SingleFrameExecutes",
+          "state": "Passed",
+          "durationSeconds": 0.1031722,
+          "message": null
+        },
+        {
+          "fullName": "NSM.Tests.IntegrationTests.TwentyFramesExecute",
+          "state": "Passed",
+          "durationSeconds": 0.4525283,
+          "message": null
+        }
+      ]
+    }
+  },
+  "tooling": {
+    "tests": 17,
+    "failed": 0
+  },
+  "scope": "Standalone supported open-Editor MCP suites with observed reload, positive compiler gates, unchanged C# fingerprints and verified settings cleanup. No native transport, physical-peer or external CI result is implied."
+}

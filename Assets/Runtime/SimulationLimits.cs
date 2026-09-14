@@ -10,6 +10,7 @@ namespace NSM
         public int futureInputTicks = 8;
         public int maxInputsPerMessage = 256;
         public int maxQueuedMessages = 128;
+        public int maxQueuedMessagesPerClient = 32;
         public int maxMessagesPerUpdate = 16;
         public int maxMessagesPerClientPerUpdate = 4;
         public int maxReplayTicksPerUpdate = 1024;
@@ -23,6 +24,7 @@ namespace NSM
             Range(futureInputTicks, 0, historyTicks, nameof(futureInputTicks));
             Range(maxInputsPerMessage, 1, 256, nameof(maxInputsPerMessage));
             Range(maxQueuedMessages, 1, 4096, nameof(maxQueuedMessages));
+            Range(maxQueuedMessagesPerClient, 1, 4096, nameof(maxQueuedMessagesPerClient));
             Range(maxMessagesPerUpdate, 1, maxQueuedMessages, nameof(maxMessagesPerUpdate));
             Range(maxMessagesPerClientPerUpdate, 1, maxMessagesPerUpdate, nameof(maxMessagesPerClientPerUpdate));
             Range(maxReplayTicksPerUpdate, 4 * historyTicks, 65536, nameof(maxReplayTicksPerUpdate));

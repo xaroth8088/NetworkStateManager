@@ -1,0 +1,777 @@
+{
+  "schema": 1,
+  "reviewed": "2026-09-08",
+  "unity": "6000.6.0f1",
+  "mode": "supported-open-editor-mcp",
+  "status": "passed",
+  "repositoryHead": "bb3e07de85b0414da7a0c108ac4bed8daf2a74e0",
+  "workingTreeOverlay": true,
+  "suites": {
+    "editmode": {
+      "summary": {
+        "total": 164,
+        "passed": 164,
+        "failed": 0,
+        "skipped": 0,
+        "durationSeconds": 16.7621784,
+        "resultState": "Passed"
+      },
+      "jobId": "77eaec114a2a4b9c9d5f28ccdfbcaa9a",
+      "sourceFiles": 56,
+      "resultSha256": "6c47e64713df6034277f29f88aed9fb6e0f7063a79cce3dcab5943190990a8df",
+      "tests": [
+        {
+          "name": "NSM.Tests.CompressionTests.CompressAndDecompress_ValidInput_ReturnsOriginalInput",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.CompressionTests.CompressBytes_ValidInput_ReturnsCompressedBytes",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.CompressionTests.DecompressBytes_InvalidCompressedInput_ThrowsInvalidDataException",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.CompressionTests.DecompressBytes_ValidCompressedInput_ReturnsOriginalBytes",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.GameEventsBufferTests.Indexer_Get_ReturnsEmptyHashSetWhenNoEvents",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.GameEventsBufferTests.Indexer_Get_ReturnsStoredEvents",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.GameEventsBufferTests.Indexer_Set_StoresEvents",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.GameEventsBufferTests.Vacuum_DoesNotRemoveNonEmptyEventLists",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.GameEventsBufferTests.Vacuum_RemovesEmptyEventLists",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.GameStateManagerClientServerTests.AllInputsDelayedOutOfOrderTest",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.GameStateManagerClientServerTests.BasicSetupTest",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.GameStateManagerClientServerTests.ClientAndServerRunningInSyncTest",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.GameStateManagerClientServerTests.DelayedClientInputTest",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.GameStateManagerClientServerTests.DelayedOutOfOrderClientInputTest",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.GameStateManagerClientServerTests.DelayedServerToClientInputTest",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.GameStateManagerClientServerTests.FirstFewFramesTest",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.GameStateManagerClientServerTests.FullStateSyncTest",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.GameStateManagerClientServerTests.GameEventTest",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.GameStateManagerClientServerTests.RollbackShouldInvokeCallbackForAppliedEventEvenWhenEventIsRemovedFromBufferLater",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.GameStateManagerTests.AdvanceTime_IncrementsTicksCorrectly",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.GameStateManagerTests.CaptureInitialFrame_CapturesCorrectState",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.GameStateManagerTests.CaptureInitialFrame_FailFrameCaptureWithoutTypeStoreInit",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.GameStateManagerTests.Constructor_InitializesCorrectly",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.GameStateManagerTests.Constructor_ThrowsException_WhenGameEventsBufferIsNull",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.GameStateManagerTests.Constructor_ThrowsException_WhenNetworkStateManagerIsNull",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.GameStateManagerTests.GetMinimalInputsDiffForCurrentFrame_CallsInputsBufferCorrectly",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.GameStateManagerTests.PlayerInputsReceived_SetsInputsCorrectly",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.HardeningTests.AdmissionReplayBudgetAccountsForBothRewindAndForwardWork",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.HardeningTests.ClientPredictionNeverConfirmsIrreversibleEffects",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.HardeningTests.CorruptDeltaIsDistinguishedFromConsumerCallbackFailure",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.HardeningTests.DeltaUsesLastReceivedAuthorityEvenAfterLateInputRewritesHistory",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.HardeningTests.DisconnectRevokesEveryOwnedSeat",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.HardeningTests.DuplicateInputsRemainRejectedAcrossUpdates",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.HardeningTests.EventWireCountsCannotDriveUnboundedLoops(-1)",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.HardeningTests.EventWireCountsCannotDriveUnboundedLoops(65537)",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.HardeningTests.EveryAuthoritativeRpcRequiresTheServer",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.HardeningTests.ForwardedInputsAndEventsCannotExtendPredictionBeyondAuthorityWindow",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.HardeningTests.FreshBaselineRecoverySkipsLostHistoryWithoutInventingConfirmedEffects",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.HardeningTests.HistoriesStayBoundedDuringLongSessionAndConfirmationIsOnceOnly",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.HardeningTests.InputBurstsWaitAcrossUpdatesWithoutExceedingPeerWorkQuota",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.HardeningTests.InputPacketRoundTripSupportsAll256PlayerIdsAndClearsReusedReceiver",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.HardeningTests.InputPayloadRejectsOversizedLengthAndTrailingBytes(1025)",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.HardeningTests.InputPayloadRejectsOversizedLengthAndTrailingBytes(2)",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.HardeningTests.InvalidAndOverflowingTicksAreRejected(int.MinValue)",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.HardeningTests.InvalidAndOverflowingTicksAreRejected(-1)",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.HardeningTests.InvalidAndOverflowingTicksAreRejected(0)",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.HardeningTests.InvalidAndOverflowingTicksAreRejected(19)",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.HardeningTests.InvalidAndOverflowingTicksAreRejected(int.MaxValue)",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.HardeningTests.InvalidClockOffsetsAreRejected(double.NaN)",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.HardeningTests.InvalidClockOffsetsAreRejected(double.PositiveInfinity)",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.HardeningTests.InvalidClockOffsetsAreRejected(-1.0d)",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.HardeningTests.InvalidRequestsAlsoConsumeRateBudget",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.HardeningTests.LagCompensationUsesSimulationSecondsInsteadOfNgoTickRate(0.1d,0.02d,5)",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.HardeningTests.LagCompensationUsesSimulationSecondsInsteadOfNgoTickRate(0.1d,0.01d,10)",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.HardeningTests.LagCompensationUsesSimulationSecondsInsteadOfNgoTickRate(0.0d,0.02d,0)",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.HardeningTests.MalformedInputPacketsRejectOversizedCountsAndDuplicateIds(False)",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.HardeningTests.MalformedInputPacketsRejectOversizedCountsAndDuplicateIds(True)",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.HardeningTests.MissingAndThrowingValueValidatorsFailClosed",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.HardeningTests.MissingRecoveryHandlerFailsExplicitlyAndClearsReplayContext",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.HardeningTests.MixedValidAndInvalidBatchDoesNotPartiallyReservePlayers",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.HardeningTests.MultipleSeatsForOneConnectionAreSupported",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.HardeningTests.PerPeerQueueCapacityIsValidated(0)",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.HardeningTests.PerPeerQueueCapacityIsValidated(4097)",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.HardeningTests.PredictionRetainsLatestInputBeforePruningBoundary",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.HardeningTests.QueueLimitsBoundOnePeerAndAggregateBacklog",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.HardeningTests.RepeatedReplayUndoesTheEventsActuallyAppliedOnPreviousReplay",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.HardeningTests.ReplayFlagCoversForwardSimulationAndCleansUpAfterException",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.HardeningTests.SimulationFaultStopsLaterTicksAndReportsOnlyOnce",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.HardeningTests.SnapshotAtRetainedBoundaryIsIgnoredWithoutRewindingBeforeHistory",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.HardeningTests.SnapshotReconciliationRestoresStateAndReplaysOnlyFollowingFrames(0,False)",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.HardeningTests.SnapshotReconciliationRestoresStateAndReplaysOnlyFollowingFrames(0,True)",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.HardeningTests.SnapshotReconciliationRestoresStateAndReplaysOnlyFollowingFrames(5,False)",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.HardeningTests.SnapshotReconciliationRestoresStateAndReplaysOnlyFollowingFrames(5,True)",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.HardeningTests.SnapshotReconciliationRestoresStateAndReplaysOnlyFollowingFrames(10,False)",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.HardeningTests.SnapshotReconciliationRestoresStateAndReplaysOnlyFollowingFrames(10,True)",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.HardeningTests.StaleSnapshotsDoNotReplaceNewerAuthority",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.HardeningTests.TruncatedInputPayloadIsRejectedBeforeAdmission",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.HardeningTests.UnknownPlayersAndForeignSeatsAreRejected",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.InputsBufferTests.GetInputsForTick_ReturnsExpectedInputs",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.InputsBufferTests.GetMinimalInputsDiff_ReturnsChangedInputs",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.InputsBufferTests.PredictInput_NoAuthoritativeInput_ReturnsBlankInput",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.InputsBufferTests.PredictInput_ReturnsLastAuthoritativeInput",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.InputsBufferTests.SetLocalInputs_SetsInputsCorrectly",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.InputsBufferTests.SetPlayerInputsAtTick_SetsInputsCorrectly",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.NetworkIdManagerTests.GetAllNetworkIdGameObjects_ShouldReturnAllRegisteredGameObjects",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.NetworkIdManagerTests.RegisterGameObject_ShouldAssignNetworkIdAndCacheGameObject",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.NetworkIdManagerTests.ReleaseNetworkId_ShouldReleaseReservedId",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.NetworkIdManagerTests.ReserveNetworkId_ShouldReturnUniqueId",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.NetworkIdManagerTests.Reset_ShouldResetNetworkIdCaches",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.NetworkIdManagerTests.SetupInitialNetworkIds_ShouldResetAndSetupNetworkIds",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.NetworkIdManagerTests.SetupInitialNetworkIds_ShouldResetAndSetupNetworkIdsIncludingRootObjects",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.NetworkIdTests.CanSetNetworkId",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.NetworkIdTests.DefaultNetworkIdIsZero",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.NetworkStateManagerTests.ApplyEvents_DoesNotRaiseOnApplyEventsWithEmptySet",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.NetworkStateManagerTests.ApplyEvents_RaisesOnApplyEvents",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.NetworkStateManagerTests.ApplyInputs_DoesNotRaiseOnApplyInputsWithEmptySet",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.NetworkStateManagerTests.ApplyInputs_RaisesOnApplyInputs",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.NetworkStateManagerTests.ApplyState_RaisesOnApplyState",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.NetworkStateManagerTests.GetGameState_RaisesOnGetGameState",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.NetworkStateManagerTests.GetInputs_RaisesOnGetInputs",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.NetworkStateManagerTests.PostPhysicsFrameUpdate_RaisesOnPostPhysicsFrameUpdate",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.NetworkStateManagerTests.PredictInputForPlayer_CallsGameStateManager",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.NetworkStateManagerTests.PredictInputForPlayer_NoPreviousInput_ReturnsBlankInput",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.NetworkStateManagerTests.PrePhysicsFrameUpdate_RaisesOnPrePhysicsFrameUpdate",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.NetworkStateManagerTests.RemoveEventAtTick_CallsGameStateManager",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.NetworkStateManagerTests.RemoveEventAtTick_IsNotHost_DoesNotCallGameStateManager",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.NetworkStateManagerTests.RollbackEvents_DoesNotRaiseOnRollbackEventsWhenNoEvents",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.NetworkStateManagerTests.RollbackEvents_RaisesOnRollbackEvents",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.NetworkStateManagerTests.ScheduleGameEvent_IsHost_CallsGameStateManager",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.NetworkStateManagerTests.ScheduleGameEvent_IsNotHost_DoesNotCallGameStateManager",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.NetworkStateManagerTests.StateBuffer_OverwritingAuthoritativeFrame_ReplacesFrame",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.PhysicsManagerTests.ApplyPhysicsState_AppliesStateToExistingGameObject",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.PhysicsManagerTests.ApplyPhysicsState_LogsErrorIfGameObjectDoesNotExist",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.PhysicsManagerTests.GetNetworkedRigidbodies_ReturnsAllRigidbodies",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.PhysicsManagerTests.InitPhysics_SetsCorrectPhysicsSettings",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.PhysicsManagerTests.SimulatePhysics_CallsPhysicsSimulateWithDeltaTime",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.PhysicsManagerTests.SyncTransforms_CallsPhysicsSyncTransforms",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.PhysicsStateDTOTests.TakeSnapshot_ShouldHandleEmptyList",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.PhysicsStateDTOTests.TakeSnapshot_ShouldNotAddRigidbodyWithoutNetworkId",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.PhysicsStateDTOTests.TakeSnapshot_ShouldPopulateRigidBodyStates_WhenRigidbodyHasNetworkId",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.PlayerInputDTOTests.PlayerInputDTO_CreatesInstanceWithCorrectType",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.PlayerInputDTOTests.PlayerInputDTO_WithInput_AssignsInputCorrectly",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.PlayerInputDTOTests.PlayerInputDTO_WithoutInput_DoesNotInitializeInput",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.PlayerInputsDTOTests.PlayerInputs_Get_WhenNotInitialized_ShouldReturnEmptyDictionary",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.PlayerInputsDTOTests.PlayerInputs_Set_ShouldOverridePreviousDictionary",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.PlayerInputsDTOTests.PlayerInputs_SetAndGet_ShouldReturnSetDictionary",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.RandomManagerTests.GetRandomNext_ShouldReturnRandomNumber",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.RandomManagerTests.GetRandomNext_ShouldThrowExceptionIfNotInitialized",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.RandomManagerTests.GetRandomRange_Float_ShouldReturnRandomNumberInRange",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.RandomManagerTests.GetRandomRange_Float_ShouldThrowExceptionIfNotInitialized",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.RandomManagerTests.GetRandomRange_Int_ShouldReturnRandomNumberInRange",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.RandomManagerTests.GetRandomRange_Int_ShouldThrowExceptionIfNotInitialized",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.RandomManagerTests.RandomNumbers_ShouldBeDeterministic",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.RandomManagerTests.RandomRanges_ShouldBeDeterministic",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.RandomManagerTests.ResetRandom_ShouldInitializeRandom",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.RigidBodyStateDTOTests.ApplyState_SetsRigidbodyPropertiesForNonSleepingBody",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.RigidBodyStateDTOTests.ApplyState_SetsRigidbodyPropertiesForSleepingBody",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.RigidBodyStateDTOTests.ApplyState_WakesUpRigidbodyIfNotSleeping",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.RigidBodyStateDTOTests.Constructor_HandlesMissingNetworkIdComponent",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.RigidBodyStateDTOTests.Constructor_SetsPropertiesFromRigidbody",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.RigidBodyStateDTOTests.Constructor_SetsPropertiesFromSleepingRigidbody",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.StateBufferTests.Indexer_Get_NegativeIndex_LogsWarningAndThrowsKeyNotFoundException",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.StateBufferTests.Indexer_Set_NegativeIndex_LogsWarning",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.StateBufferTests.Indexer_Set_OverwriteAuthoritativeFrame_LogsWarning",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.StateFrameDeltaDTOTests.ApplyTo_InvalidCrc_ThrowsException",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.StateFrameDeltaDTOTests.ApplyTo_ValidBaseState_AppliesPatchCorrectly",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.StateFrameDeltaDTOTests.Constructor_EmptyState_CreatesEmptyStateDiffBytes",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.StateFrameDeltaDTOTests.Constructor_WithBaseAndTargetStates_CreatesStateDiffBytes",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.StateFrameDTOTests.Clone_ReturnsCorrectCopy",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.StateFrameDTOTests.GameState_Getter_ReturnsCorrectGameState",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.StateFrameDTOTests.GameState_Setter_SetsCorrectly",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.StateFrameDTOTests.GameState_Setter_WhenAuthoritative_LogsError",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.StateFrameDTOTests.GetBinaryRepresentation_ReturnsNonNullByteArray",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.StateFrameDTOTests.RestoreFromBinaryRepresentation_SetsPropertiesCorrectly",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.TypeStoreTests.CreateBlankGameState_ReturnsInstance",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.TypeStoreTests.CreateBlankPlayerInput_ReturnsInstance",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.TypeStoreTests.GameEventType_SetInvalidType_ThrowsException",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.TypeStoreTests.GameEventType_SetValidType_Success",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.TypeStoreTests.GameStateType_SetInvalidType_ThrowsException",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.TypeStoreTests.GameStateType_SetValidType_Success",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.TypeStoreTests.PlayerInputType_SetInvalidType_ThrowsException",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.TypeStoreTests.PlayerInputType_SetValidType_Success",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.TypeStoreTests.ResetTypeStore_ResetsSingletonInstance",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.TypeStoreTests.SingletonInstance_ReturnsSameInstance",
+          "state": "Passed"
+        }
+      ]
+    },
+    "playmode": {
+      "summary": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0,
+        "durationSeconds": 1.7080864,
+        "resultState": "Passed"
+      },
+      "jobId": "40d39f908a5940e3968507bfbf9e049c",
+      "sourceFiles": 56,
+      "resultSha256": "eaa2ab20e7e361f34586b798a15e9538a63613c64edb32cb7bcacfdec0b66aa9",
+      "tests": [
+        {
+          "name": "NSM.Tests.IntegrationTests.RemoteInputRpcEnforcesOwnershipValuesAndDuplicateTicks",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.IntegrationTests.SingleFrameExecutes",
+          "state": "Passed"
+        },
+        {
+          "name": "NSM.Tests.IntegrationTests.TwentyFramesExecute",
+          "state": "Passed"
+        }
+      ]
+    }
+  },
+  "csharpSources": {
+    "Assets/Runtime/AssemblyInfo.cs": "46cce05cb12c61d135f5aed845bb0a7e4c8459e758329eae07de92e4f2c845ff",
+    "Assets/Runtime/BinaryPatchUtility.cs": "2f6db0b156f17e27a0933b0a115ee6ea207b7a0a925e30cf131b604c30ed094a",
+    "Assets/Runtime/Compression.cs": "219f0cb75c791787254f928c2dacb3ff3ee1d36681947ad4273ae6cfa1efc751",
+    "Assets/Runtime/CrcAlgorithm.cs": "f44f726fb48d73de6609603d3d46d7a20b3945c4452ae5d9eb08561733c96668",
+    "Assets/Runtime/GameEventDTO.cs": "3325946361db23c49a271ede2a0339fe1d3879825c072e0c35684968309bf40f",
+    "Assets/Runtime/GameEventsBuffer.cs": "cc71c0f26d1a3ebb61816d2ce0af4c81fd7b895f7efe49db275bba4f0e80d710",
+    "Assets/Runtime/GameStateManager.cs": "f080f871868e106c8a98cdde0bedadfcfd4de91673f3b15e250ac7fad2674746",
+    "Assets/Runtime/IGameEvent.cs": "7ec76c350e58e7f0daf05d932b06fa20024d29316972ecc60d2dcd79a29bfe7b",
+    "Assets/Runtime/IGameEventsBuffer.cs": "0fff8fd5d8540288768a90290a07bf194995859f63b0d4c51e9812b2ba125168",
+    "Assets/Runtime/IGameState.cs": "2634727a7e50b03a4e20a1523e3bfc7bd8ccda4940d06a60c477300b3266fe7a",
+    "Assets/Runtime/IInputsBuffer.cs": "074408932819ae90ebbf1066900a99c6735d5b22241ef325bc64518e6f5d4d40",
+    "Assets/Runtime/INetworkIdManager.cs": "47f2cf39fe6d7b2bf1b0600d07d147f417114de4e21db570fd1fabed5156943f",
+    "Assets/Runtime/INetworkStateManager.cs": "e54c5484cffde411017b426db12859bec512bd2d51fc92aa3c8638e58cff245f",
+    "Assets/Runtime/InputAdmission.cs": "10200e5bf3a88d24edb876679daf263f24a8c9b71ee615011cd54d9e840a0ee2",
+    "Assets/Runtime/InputsBuffer.cs": "9a102f805952e2909a74feb3dabac8e9e5f210e13e686c181bade2a9b41178b2",
+    "Assets/Runtime/IPlayerInput.cs": "83dbebdfcd6fe52bf8434e902f36bcf64f09b18830faa70a42284e6be10af388",
+    "Assets/Runtime/IStateBuffer.cs": "9bad3e85dcd319c52e1e03d8273daf2713f3c158a756d9f3d8bce26064323162",
+    "Assets/Runtime/NetworkId.cs": "71a572e25d9c44641e5a475ec62a7770ce03b170d275c21bd3b0ef6d5f892ad8",
+    "Assets/Runtime/NetworkIdManager.cs": "cb3c840825d1177a32bbadfa76f9546c9546e413ec25bd5b8338d002a4faca9c",
+    "Assets/Runtime/NetworkStateManager.cs": "8c50d28757d9c8a339c65312ca24efa2a442ee557c30c4317f80865ba927569c",
+    "Assets/Runtime/PhysicsManager.cs": "577f965d2a71c17b6bbdbe895aac00ba576fa4626d8689bb477cda5e31c22b17",
+    "Assets/Runtime/PhysicsStateDTO.cs": "ea859210362575e7ecf7f27e28c19027ed2e5aaf7a7216f64ab8c61b5995a0fa",
+    "Assets/Runtime/PlayerInputDTO.cs": "4f9bd595c127950b6f6377b05cec888bcf296b9f9995ca63eea555e78db704d9",
+    "Assets/Runtime/PlayerInputsDTO.cs": "32f3bdb24fd4456943cdae7c40bb1d7c351eb4c4508436066231d92b5ca0b8f9",
+    "Assets/Runtime/RandomManager.cs": "fbe214a723f0809f4d279d5d044fc933aac9cfc31545de2cfd6a43ad53c6bf8f",
+    "Assets/Runtime/RigidBodyStateDTO.cs": "a7b17c63b93f294b0bc1ecec97ec917a48f8b23f565215d577190bef180859d7",
+    "Assets/Runtime/RPCQueueJob.cs": "e75fb4694a6b1c5716ce1e3efc4de01431ec61a1d5f9b6846ac2114d89742156",
+    "Assets/Runtime/SerializePropertyDrawer.cs": "7267af711338a991193873b39a38982a85d3360d6c26416b5f4cf2316d988558",
+    "Assets/Runtime/SimulationLimits.cs": "0cda70a8f59a955cd9a57ad563aec3425fb8b731b8635cc021a3076684c1f92a",
+    "Assets/Runtime/SortedDefaultDict.cs": "909816a3cc7243e8478593211978696e0be5cfd76048b6b0b7c84e40df51111e",
+    "Assets/Runtime/StateBuffer.cs": "d253a0ee7166b9b3c4918caac8939dff56835cd1459396c77b1835a977f43f84",
+    "Assets/Runtime/StateFrameDeltaDTO.cs": "1380136b9cce132d21c3753efe9861137417b9aa07f7f01192c4c47a2c1bac0a",
+    "Assets/Runtime/StateFrameDTO.cs": "89b5013607731f7a2fe9c1732db43d44905888038c84f14814e8d20f9766e73b",
+    "Assets/Runtime/TypeStore.cs": "8cdbaf480831c632fbfa481ba30f59f06c02cc86d6e8b19dc0a8b034bc1922e4",
+    "Assets/Tests/CompressionTests.cs": "29243689ef0b15f8f19c3bd589f1c9c4ca35eb86b95babe0a9dc21b3d889584f",
+    "Assets/Tests/GameEventsBufferTests.cs": "c80de02a9d062e1aa7c8abdd0580138f1975a908729b2ddbd8424f64626dd858",
+    "Assets/Tests/GameStateManagerClientServerTests.cs": "b0e97c80c8033acf109cc71e165e4b6b4cdc82d8b0392a2b52ba21e8b6c1faed",
+    "Assets/Tests/GameStateManagerTests.cs": "d7f67cdd3d68c9cf42b08b7d99a88d3b1c697c3e9667ac71129a638222bec3f1",
+    "Assets/Tests/HardeningTests.cs": "b168cd20df933b66d45fb2b00d1136e0948ab8810a8df167ca78d3b6dc87aee6",
+    "Assets/Tests/InputsBufferTests.cs": "2fddd3d3332445920422873e74e58ea2c4ba267fcbde86995b607fbc75b9268e",
+    "Assets/Tests/Mocks.cs": "3de2ad0e1fe580359b21d960fe53b2e17511e8bef6699eedeff6d33a2d2fb268",
+    "Assets/Tests/NetworkIdManagerTests.cs": "cd2ec7661210e059872f152ebf0f5a8fc5a30f2fc91c9d6d0aaea1a44a50425b",
+    "Assets/Tests/NetworkIdTests.cs": "aa69df7f1cf02ef6e2dc36bab05d590f9cc46cf8477b668c125be930c071d6e7",
+    "Assets/Tests/NetworkStateManagerTests.cs": "73ad8377857e3429668afd88704c3bc23622f88dd7517b80493b4842d874b7c9",
+    "Assets/Tests/PhysicsManagerTests.cs": "967df54a98f2feec53c3c77493756b18117c94c1c2ec074d7ed5fd0b56583ef8",
+    "Assets/Tests/PhysicsStateDTOTests.cs": "0e8e8a358b81b2cf5b598bec40f0e34fb3d7023b3521318e22f4b9380433acf3",
+    "Assets/Tests/PlayerInputDTOTests.cs": "c9eda07af5f9825f5cd0663b441dd6588071437cd13805899214e21eb3dcc1f4",
+    "Assets/Tests/PlayerInputsDTOTests.cs": "971facec7d42fafa6118383b0cf26a689be58d4fadbfda68f42ad7944937ed7a",
+    "Assets/Tests/RandomManagerTests.cs": "b624c2501eacc7856b79a01d1c63b873d0cbf60607b23d7a0ec58f79a0e8626a",
+    "Assets/Tests/RigidBodyStateDTOTests.cs": "dca6cdc7ca5948d4bd484a981946cde361912e55b17c9b0c5af7b224d211afc9",
+    "Assets/Tests/StateBufferTests.cs": "c7d98393a190546058db5f8cb765a689d2a2361cec93f30d00a558db39dfd215",
+    "Assets/Tests/StateFrameDeltaDTOTests.cs": "aff42b6ea060ad85f77e34d4b909d1dc3c3640829dba69caa6c42f2462df136c",
+    "Assets/Tests/StateFrameDTOTests.cs": "7c76620039ea8511fe85f8d89284c899923330103d7363a4d0cd7174e236d3d4",
+    "Assets/Tests/TypeStoreTests.cs": "abc4449d2fc337d7b73c2738c9f2aa8646ade5537555da1f014e58a5110dc49e",
+    "Assets/Tests/VerificationResults.cs": "827c0aa998b166bc6ffaa947fb9dd5636adc8c5f4e6b66fe64abe955cedcf18e",
+    "Assets/Tests/PlayMode/IntegrationTests.cs": "e205535c33828e51f2c0c28f782c68e779b3938507dff9c73edaee98add43497"
+  },
+  "tooling": {
+    "passed": 14,
+    "failed": 0
+  },
+  "runnerUsedForUnitySuitesSha256": "0e57d324c823add6a3229656101e6b16b1e5f993d68c197e27b20f31a44f81a6",
+  "notes": [
+    "The C# suites precede the subsequent stricter compiler-state gates and EditMode domain preparation in the runner. Fourteen tooling cases cover the new runner.",
+    "Actual loaded standalone code executed the new capacity, fairness and validation regressions."
+  ],
+  "scope": "Standalone source-matched Editor tests; real conditioned consumer transport and external CI remain unverified for these changes."
+}

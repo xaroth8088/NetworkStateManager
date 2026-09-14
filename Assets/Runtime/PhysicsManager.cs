@@ -9,7 +9,12 @@ namespace NSM
         {
             // In order for NSM to work, we'll need to fully control physics (Muahahaha)
             Physics.simulationMode = SimulationMode.Script;
+            // Still a native setting in Unity 6000.6. NSM must disable automatic query-time
+            // synchronization even when a consumer enabled it. SyncTransforms() alone does
+            // not disable it; explicit synchronization remains in our simulation callbacks.
+#pragma warning disable CS0618
             Physics.autoSyncTransforms = false;
+#pragma warning restore CS0618
         }
 
         public static void SimulatePhysics(float deltaTime)

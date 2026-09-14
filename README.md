@@ -64,14 +64,17 @@ Set `simulationLimits` before `ConfigureInputPolicy`/startup. NSM validates and 
 | `futureInputTicks` | 8 | Maximum accepted input lead |
 | `maxInputsPerMessage` | 256 | Player entries per input batch |
 | `maxQueuedMessages` | 128 | Total pending RPC jobs |
+| `maxQueuedMessagesPerClient` | 32 | Per-peer pending requests; the total queue cap also applies |
 | `maxMessagesPerUpdate` | 16 | Maximum jobs processed per FixedUpdate |
-| `maxMessagesPerClientPerUpdate` | 4 | Per-peer input admission quota and pending request cap |
+| `maxMessagesPerClientPerUpdate` | 4 | Per-peer request processing and input admission quota per FixedUpdate |
 | `maxReplayTicksPerUpdate` | 1024 | Rewind plus forward work; queue processing reserves four history windows per next job |
 | `maxFutureEventTicks` | 4096 | Maximum event scheduling horizon |
 | `maxEventsPerTick` | 256 | Events scheduled at one tick |
 | `maxBufferedEvents` | 4096 | Total scheduled/retained events |
 
 History can be 2-4096 ticks. Replay budget must cover at least four history windows. Delta cadence must be positive and shorter than history. Tick overflow faults the session. State/input/event pruning happens together; prediction keeps a predecessor input per player, and delta reconstruction uses a separate last-received authoritative snapshot. The server likewise preserves its last transmitted delta base when late inputs rewrite simulated history.
+
+Pending capacity and processing quotas are independent. Short transport bursts may wait across updates, while each peer still consumes at most its per-update request quota. Deferred jobs retain their order within that peer; a bounded scan can dispatch other peers without exceeding the global work/replay budgets. `maxQueuedMessagesPerClient` is a new prerelease setting: its default is 32, and values from 1 through 4096 are valid. Set it explicitly when migrating a consumer that requires the former four-request backlog cap. This does not increase the default total queue, per-update work or replay limits.
 
 Clients stop prediction at one history window beyond their latest snapshot. Normal client retention is therefore at most two history windows plus a predecessor; the server retains one window plus a predecessor. Future inputs and events add their separately bounded horizons. Missing/out-of-order deltas and prediction exhaustion trigger throttled full-state requests. Queue pressure drops excess jobs; a client requests a baseline to recover.
 
@@ -95,5 +98,7 @@ From this repository in PowerShell:
 ```
 
 For an already-open Editor running Unity MCP, append `-McpPort <port>` to the same runner. It verifies project identity, rejects compiler errors/empty discovery, and records job results plus source fingerprints under `Logs/codex-tests`. EditMode covers admission, malformed input serialization, long retention, callback ordering/context, changing events, delta bases, and recovery. PlayMode exercises real NGO startup/transport and rigidbody stepping. See [HARDENING.md](HARDENING.md) for actual verification evidence and remaining limits.
+
+The MCP path waits for complete Test Framework cleanup before and after a job. Before either test mode it requests script compilation and observes the actual assembly-reload event, clearing runtime test caches retained by MCP's disabled domain reload. A discovered zero-test run is still a failure; the runner does not silently relabel or retry it. It atomically restores the two bridge-owned play-mode options after cleanup, with fresh reads and bounded contention retries and verifies every unique passed leaf against the summary, including duplicate-callback consistency. Run `python scripts/codex/test_unity_mcp_test.py` for the independent runner regression tests.
 
 Contributions and issue reports are welcome. Keep runtime policy reusable, add regression coverage for behavioral fixes, and keep the public contract independent of any private consumer.

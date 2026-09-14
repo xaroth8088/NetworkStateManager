@@ -60,3 +60,7 @@ crashlytics-build.properties
 /CodeCoverage
 /.vscode
 UserSettings/
+
+# Generated verification-tool bytecode
+__pycache__/
+*.pyc

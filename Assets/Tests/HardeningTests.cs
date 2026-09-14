@@ -292,14 +292,51 @@ namespace NSM.Tests
                 var nsm = obj.AddComponent<NetworkStateManager>();
                 nsm.ConfigureInputPolicy(_ => { });
                 var job = new RPCQueueJobSetPlayerInputsServerRpc(SimulationHarness.Press(), 1);
-                for (int i = 0; i < 4; i++) Assert.That(nsm.TryEnqueue(job, 100), Is.True);
+                for (int i = 0; i < 32; i++) Assert.That(nsm.TryEnqueue(job, 100), Is.True);
                 Assert.That(nsm.TryEnqueue(job, 100), Is.False);
-                for (ulong i = 0; i < 124; i++) Assert.That(nsm.TryEnqueue(job, i + 200), Is.True);
+                for (ulong i = 0; i < 96; i++) Assert.That(nsm.TryEnqueue(job, i + 200), Is.True);
                 Assert.That(nsm.TryEnqueue(job, 999), Is.False);
                 Assert.That(nsm.TryEnqueue(new RPCQueueJobStartGameClientRpc(default, 1)), Is.False);
             }
             finally { UnityEngine.Object.DestroyImmediate(obj); }
         }
+
+        [Test] public void InputBurstsWaitAcrossUpdatesWithoutExceedingPeerWorkQuota()
+        {
+            var sim = new SimulationHarness();
+            var obj = new GameObject("queued burst test");
+            try
+            {
+                var nsm = obj.AddComponent<NetworkStateManager>();
+                typeof(NetworkStateManager).GetField("gameStateManager", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(nsm, sim.Manager);
+                nsm.ConfigureInputPolicy(_ => { });
+                typeof(NetworkStateManager).GetProperty("IsRunning").SetValue(nsm, true);
+                var rejected = new List<(ulong peer, InputRejection reason)>();
+                nsm.OnInputRejected += (peer, reason) => rejected.Add((peer, reason));
+                RPCQueueJob Job(ulong peer) => new RPCQueueJobSetPlayerInputsServerRpc(SimulationHarness.Press(), 0,
+                    new RpcParams { Receive = new RpcReceiveParams { SenderClientId = peer } });
+                // An invalid tick provides a cheap, observable dispatch without running game callbacks.
+                for (int i = 0; i < 8; i++) Assert.That(nsm.TryEnqueue(Job(100), 100), Is.True, "A burst must fit independently of its per-update quota.");
+                for (int i = 0; i < 2; i++) Assert.That(nsm.TryEnqueue(Job(200), 200), Is.True);
+                nsm.ProcessRPCQueue();
+                Assert.That(rejected.Count(pair => pair.peer == 100), Is.EqualTo(4));
+                Assert.That(rejected.Count(pair => pair.peer == 200), Is.EqualTo(2), "A deferred peer must not block another peer.");
+                Assert.That(rejected.All(pair => pair.reason == InputRejection.InvalidTick), Is.True, "Excess pending work waits instead of being rate-rejected.");
+                nsm.ProcessRPCQueue();
+                Assert.That(rejected.Count(pair => pair.peer == 100), Is.EqualTo(8));
+                Assert.That(rejected.Count, Is.EqualTo(10));
+                Assert.That(rejected.All(pair => pair.reason == InputRejection.InvalidTick), Is.True);
+                for (int i = 0; i < 32; i++) Assert.That(nsm.TryEnqueue(Job(100), 100), Is.True, "Completed jobs must release pending capacity.");
+                Assert.That(nsm.TryEnqueue(Job(100), 100), Is.False);
+                Assert.That(rejected.Last().reason, Is.EqualTo(InputRejection.QueueFull));
+            }
+            finally { UnityEngine.Object.DestroyImmediate(obj); }
+        }
+
+        [TestCase(0)] [TestCase(4097)]
+        public void PerPeerQueueCapacityIsValidated(int capacity)
+            => Assert.Throws<ArgumentOutOfRangeException>(() =>
+                new SimulationLimits { maxQueuedMessagesPerClient = capacity }.ValidatedCopy());
 
         private static StateFrameDTO Snapshot(int tick, byte value) => new()
         {

@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "status": "tooling-passed",
+  "tests": 17,
+  "failed": 0,
+  "scope": "Standalone MCP runner unit tests cover atomic settings replacement, bounded contention retries, preservation of fresh unrelated fields, persistent failures, no-op behavior, real reload and compilation gates. No new runtime/native/CI pass is implied.",
+  "sourceSha256": {
+    "scripts/codex/unity-mcp-test.py": "c3cad78abc4dc6e2e7dd79a59ecf36773e15721bbdbaa7edb29fa3164947b242",
+    "scripts/codex/test_unity_mcp_test.py": "88c73833b66a3e33b0d46cb089237b6da8cfd6892650c3a5e00a5ffb2596d3fb"
+  }
+}

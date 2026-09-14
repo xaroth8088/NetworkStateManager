@@ -33,6 +33,7 @@ namespace NSM
         private bool faulted;
         private float nextBaselineRequest;
         private readonly Dictionary<ulong, int> pendingRequests = new();
+        private readonly Dictionary<ulong, int> processedRequests = new();
         public int ConfirmedTick => gameStateManager?.ConfirmedTick ?? 0;
         private StateFrameDTO lastSentState;
         private int lastSentTick;
@@ -70,7 +71,6 @@ namespace NSM
 
         public NetworkIdManager NetworkIdManager { get => (NetworkIdManager)gameStateManager.NetworkIdManager; }
 
-        [SerializeField]
         private GameStateManager gameStateManager;
 
         public RandomManager Random { get => gameStateManager.Random; }
@@ -751,6 +751,7 @@ namespace NSM
                 IsRunning = false;
                 rpcQueue.Clear();
                 pendingRequests.Clear();
+                processedRequests.Clear();
                 Debug.LogException(error);
                 OnSimulationFault?.Invoke(error);
             }
@@ -763,6 +764,7 @@ namespace NSM
             IsRunning = false;
             rpcQueue.Clear();
             pendingRequests.Clear();
+            processedRequests.Clear();
             startRequested = faulted = false;
             gameStateManager = null;
             if (NetworkManager != null) NetworkManager.OnClientDisconnectCallback -= OnClientDisconnected;
@@ -801,7 +803,7 @@ namespace NSM
         {
             if (faulted) return false;
             int queueLimit = activeLimits?.maxQueuedMessages ?? 128;
-            int peerLimit = activeLimits?.maxMessagesPerClientPerUpdate ?? 4;
+            int peerLimit = activeLimits?.maxQueuedMessagesPerClient ?? 32;
             int pending = 0;
             if (sender.HasValue) pendingRequests.TryGetValue(sender.Value, out pending);
             if (rpcQueue.Count >= queueLimit || (sender.HasValue && pending >= peerLimit))
@@ -827,6 +829,7 @@ namespace NSM
             if (faulted) return;
             gameStateManager?.BeginUpdate();
             InputPolicy?.BeginUpdate(RealGameTick);
+            processedRequests.Clear();
             if (!IsRunning)
             {
                 // See if we have the RPCQueueJobStartGameClientRpc job in our queue.
@@ -855,11 +858,32 @@ namespace NSM
             }
 
             int remaining = activeLimits?.maxMessagesPerUpdate ?? 16;
+            int peerWorkLimit = activeLimits?.maxMessagesPerClientPerUpdate ?? 4;
+            int inspected = rpcQueue.Count;
             // Reserve enough for one worst-case reconciliation; leave excess work queued.
-            while (remaining-- > 0 &&
+            while (remaining > 0 && inspected-- > 0 &&
                 (gameStateManager?.ReplayTicksThisUpdate ?? 0) <= (activeLimits?.maxReplayTicksPerUpdate ?? 1024) - 4 * (activeLimits?.historyTicks ?? 256) &&
                 rpcQueue.TryDequeue(out RPCQueueJob job))
             {
+                ulong? sender = job switch
+                {
+                    RPCQueueJobSetPlayerInputsServerRpc input => input.rpcParams.Receive.SenderClientId,
+                    RPCQueueJobRequestFullStateUpdateServerRpc request => request.rpcParams.Receive.SenderClientId,
+                    _ => null
+                };
+                if (sender.HasValue)
+                {
+                    processedRequests.TryGetValue(sender.Value, out int count);
+                    if (count >= peerWorkLimit)
+                    {
+                        // Keep this peer's backlog in order and allow other peers a turn.
+                        // Inspect each initially queued job at most once per update.
+                        rpcQueue.Enqueue(job);
+                        continue;
+                    }
+                    processedRequests[sender.Value] = count + 1;
+                }
+                remaining--;
                 switch(job)
                 {
                     case RPCQueueJobForwardPlayerInputsClientRpc jobParams:
