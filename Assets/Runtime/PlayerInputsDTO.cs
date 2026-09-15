@@ -24,7 +24,7 @@ namespace NSM
             int totalBytes = 2;
             if (serializer.IsWriter)
             {
-                if (_playerInputs.Count > 256) throw new System.InvalidOperationException("Too many player inputs.");
+                // A dictionary keyed by byte can contain at most 256 entries.
                 ushort count = (ushort)_playerInputs.Count;
                 serializer.SerializeValue(ref count);
 
@@ -71,8 +71,7 @@ namespace NSM
                     reader.ReadNetworkSerializable(out PlayerInputDTO playerInputDTO);
                     if (reader.Position != reader.Length) throw new InvalidOperationException("Input payload contains trailing bytes.");
 
-                    if (!_playerInputs.TryAdd(playerId, playerInputDTO.input))
-                        throw new System.InvalidOperationException("Duplicate player ID in input packet.");
+                    _playerInputs.Add(playerId, playerInputDTO.input);
                 }
             }
         }

@@ -15,7 +15,9 @@ param(
 
     [string] $Categories,
 
-    [int] $McpPort
+    [int] $McpPort,
+
+    [string] $CoveragePath
 )
 
 Set-StrictMode -Version Latest
@@ -37,7 +39,9 @@ $unityVersion = $versionLine.Matches[0].Groups[1].Value.Trim()
 
 if ($McpPort -gt 0) {
     $mcpRunner = Join-Path $resolvedProjectPath "scripts/codex/unity-mcp-test.py"
-    & python $mcpRunner $Mode $resolvedProjectPath --port $McpPort --assemblies "$AssemblyNames" --filter "$TestFilter" --categories "$Categories"
+    $coverageArguments = @()
+    if ($CoveragePath) { $coverageArguments = @('--coverage-path', $CoveragePath) }
+    & python $mcpRunner $Mode $resolvedProjectPath --port $McpPort --assemblies "$AssemblyNames" --filter "$TestFilter" --categories "$Categories" @coverageArguments
     if ($LASTEXITCODE -ne 0) { throw "Unity MCP test run failed. See '$resolvedProjectPath/Logs/codex-tests'." }
     return
 }
@@ -95,6 +99,11 @@ if (-not [string]::IsNullOrWhiteSpace($Categories)) {
     $unityArguments += @("-testCategory", $Categories)
 }
 
+if ($CoveragePath) {
+    $unityArguments += @('-enableCodeCoverage', '-coverageResultsPath', $CoveragePath,
+        '-coverageOptions', 'assemblyFilters:+NetworkStateManager;generateAdditionalMetrics;generateHtmlReport;generateAdditionalReports')
+}
+
 Write-Host "Running $testPlatform tests with:"
 Write-Host "  Unity:   $UnityEditor"
 Write-Host "  Version: $unityVersion"
@@ -117,20 +126,5 @@ if (-not (Test-Path -LiteralPath $resultsFile -PathType Leaf)) {
     throw "Unity exited successfully but did not create '$resultsFile'. See '$logFile'."
 }
 
-[xml] $testResults = Get-Content -LiteralPath $resultsFile -Raw
-$testRun = $testResults.DocumentElement
-$failedCount = 0
-
-if ($null -ne $testRun -and $testRun.HasAttribute("failed")) {
-    $failedCount = [int] $testRun.GetAttribute("failed")
-}
-
-if ($null -eq $testRun -or $testRun.Name -ne "test-run" -or -not $testRun.HasAttribute("total") -or [int] $testRun.GetAttribute("total") -eq 0) {
-    throw "Unity did not discover any tests. See '$resultsFile' and '$logFile'."
-}
-
-if ($failedCount -gt 0 -or $testRun.GetAttribute("result") -ne "Passed") {
-    throw "$failedCount $testPlatform test(s) failed. See '$resultsFile' and '$logFile'."
-}
-
-Write-Host "Unity $testPlatform tests passed."
+& python (Join-Path $PSScriptRoot 'verification_results.py') $resultsFile
+if ($LASTEXITCODE -ne 0) { throw "Unity $testPlatform result validation failed. See '$resultsFile' and '$logFile'." }

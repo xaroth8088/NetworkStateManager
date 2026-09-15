@@ -6,7 +6,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Remove the standalone demo, unused template scene/input assets, questionnaire, and obsolete test prefab; preserve documentation and stop tracking personal Unity settings.
+- Replace MemoryPack 1.10.0's legacy Git package with MemoryPack 1.21.4 and its generator restored through NuGetForUnity. Upgrade the mocking stack to upstream NSubstitute 6.2.0; pin the current Unity MCP release and formatter. See [dependency migration](docs/dependencies.md).
+- Require the development baseline's NGO 2.13.2 and Collections 6.6.0 in the runtime package manifest.
+- Remove the global custom MonoBehaviour/NetworkBehaviour Inspector and its `SerializeProperty` attribute. NSM no longer overrides Inspectors for consumers' unrelated components.
+- Replace the unused general-purpose public CRC catalog with the internal CRC-8 operation used by NSM's existing delta format; remove the unused hierarchy-path helper.
+
+### Added
+- Executable Given/When/Then scenarios for configuration, admission, input prediction and event wire data, plus client/server loopback reconciliation scenarios.
+- Fresh coverage runner with isolated output, runtime-only measurement, source hashes, and explicit unavailable-branch reporting.
+- A 100% gate for measured runtime sequence points and methods, complete test receipts, configuration/dependency fingerprints, and temporary coverage-preference restoration.
+- Installation, getting-started, dependency and testing guides for standalone consumers.
+- Compiled and exercised usage examples, packaged license/notices, and a public verification receipt documenting 266 EditMode, 10 PlayMode and 33 tooling passes.
+
 ### Fixed
+- Snapshot serialization now rejects null state or null serialized bytes explicitly and preserves the previously captured state on failure.
+- The physics integration fixture now writes its captured struct back through the callback's `ref` argument and verifies the resulting saved score.
 - Removed an ignored Unity serialization attribute from the runtime session owner. Retained the native automatic-transform-sync disable required by manual physics, with a narrowly scoped Unity 6000.6 deprecation suppression; explicit synchronization behavior is unchanged.
 - Already-open Editor verification waits for Test Framework cleanup, refreshes PlayMode assembly caches through an observed reload, restores temporary play-mode options and checks complete unique results. Independent Python regressions cover these failure modes; no runtime API or simulation budget changes.
 

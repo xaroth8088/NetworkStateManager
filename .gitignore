@@ -64,3 +64,13 @@ UserSettings/
 # Generated verification-tool bytecode
 __pycache__/
 *.pyc
+
+# Restored by NuGetForUnity from Assets/packages.config.
+/Assets/Packages/
+/Assets/Packages.meta
+
+# Local caches left from the removed standalone demo (never part of the library).
+/Demo Projects~/
+
+# Local caches left from the removed standalone demo (never part of the library).
+/Demo Projects~/

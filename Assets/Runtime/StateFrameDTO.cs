@@ -45,13 +45,10 @@ namespace NSM
                 {
                     Debug.LogError("Tried to write game state to an authoritative frame");
                 }
-                _gameStateBytes = (byte[])value.GetBinaryRepresentation().Clone();
-
-                // Did something fail during serialization?
-                if (_gameStateBytes == null)
-                {
-                    throw new Exception("Gamestate serialization to bytes failed");
-                }
+                if (value == null) throw new ArgumentNullException(nameof(value));
+                byte[] serialized = value.GetBinaryRepresentation();
+                if (serialized == null) throw new InvalidOperationException("Gamestate serialization returned null.");
+                _gameStateBytes = (byte[])serialized.Clone();
             }
         }
 
@@ -83,12 +80,9 @@ namespace NSM
 
             if (serializer.IsReader)
             {
-                byte[] compressionBuffer = new byte[0];
-                if (serializer.IsReader)
-                {
-                    serializer.SerializeValue(ref compressionBuffer);
-                    RestoreFromBinaryRepresentation(Compression.DecompressBytes(compressionBuffer));
-                }
+                byte[] compressionBuffer = Array.Empty<byte>();
+                serializer.SerializeValue(ref compressionBuffer);
+                RestoreFromBinaryRepresentation(Compression.DecompressBytes(compressionBuffer));
             }
         }
 

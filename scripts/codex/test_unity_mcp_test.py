@@ -11,6 +11,25 @@ spec.loader.exec_module(runner)
 
 
 class ResultValidationTests(unittest.TestCase):
+    def test_coverage_preferences_capture_all_owned_settings_before_live_updates(self):
+        previous = {"IncludeAssemblies": "old", "PathsToInclude": "source", "Path": "root", "HistoryPath": "history"}
+        replacement = dict(previous, Path='C:/path/with "quotes"')
+        with patch.object(runner, "call", return_value={"result": previous}) as call:
+            self.assertEqual(previous, runner.coverage_preferences(6400, replacement))
+        code = call.call_args.args[2]["code"]
+        self.assertLess(code.rfind("getter.Invoke"), code.find("setter.Invoke"))
+        self.assertNotIn("EnableCodeCoverage", code)
+        self.assertIn('C:/path/with \\"quotes\\"', code)
+
+    def test_coverage_preferences_reject_incomplete_backups_before_writing(self):
+        with patch.object(runner, "call") as call, self.assertRaises(ValueError):
+            runner.coverage_preferences(6400, {"Path": "missing other settings"})
+        call.assert_not_called()
+
+    def test_coverage_preferences_require_a_complete_read_receipt(self):
+        with patch.object(runner, "call", return_value={"result": {"Path": "partial"}}), self.assertRaises(RuntimeError):
+            runner.coverage_preferences(6400)
+
     def test_cleanup_wait_recovers_transport_interruptions_but_requires_explicit_idle(self):
         replies = [ConnectionError("reload"), TimeoutError("reload"), {"result": True}, {"result": False}]
         with patch.object(runner, "call", side_effect=replies) as call, patch.object(runner.time, "sleep"):

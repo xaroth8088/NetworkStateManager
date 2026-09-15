@@ -6,8 +6,9 @@ import socket
 import struct
 import time
 import re
-import hashlib
 import uuid
+from verification_sources import fingerprints as source_fingerprints
+from verification_results import validate_result
 
 
 def restore_playmode_options(current, original):
@@ -46,33 +47,6 @@ def restore_settings_file(path, original, attempts=5):
                 temporary.unlink()
         time.sleep(.2)
     raise RuntimeError("Editor settings kept changing during play-mode option restoration")
-
-
-def validate_result(result):
-    """Validate final test leaves, not just the bridge's callback counter.
-
-    Unity MCP can receive duplicate PlayMode callbacks across domain reload.
-    Accept identical duplicates only when the final unique leaves and summary
-    account for every test; conflicting, missing or failed results fail closed.
-    """
-    final = result.get("result") or {}
-    summary = final.get("summary") or {}
-    progress = result.get("progress") or {}
-    total = summary.get("total", 0)
-    if (result.get("status") != "succeeded" or not total
-            or summary.get("passed") != total or summary.get("failed", 0)
-            or summary.get("skipped", 0) or progress.get("failures_so_far")):
-        return False
-    leaves = final.get("results") or []
-    unique = {}
-    for leaf in leaves:
-        name = leaf.get("fullName")
-        if not name or leaf.get("state") != "Passed":
-            return False
-        if name in unique and unique[name] != leaf:
-            return False
-        unique[name] = leaf
-    return len(unique) == total and progress.get("completed") == len(leaves)
 
 
 def call(port, command, params=None):
@@ -161,6 +135,32 @@ def refresh_test_domain(port):
     raise RuntimeError("Editor assemblies did not reload; refusing a potentially stale test run")
 
 
+def coverage_preferences(port, values=None):
+    """Read/write only our four live settings; external file edits race Editor saves."""
+    keys = ("IncludeAssemblies", "PathsToInclude", "Path", "HistoryPath")
+    if values is not None and set(values) != set(keys):
+        raise ValueError("Coverage preferences must contain exactly the four owned settings")
+    code = '''System.Type preferencesType = null;
+        foreach (var assembly in System.AppDomain.CurrentDomain.GetAssemblies())
+            if (preferencesType == null) preferencesType = assembly.GetType("UnityEditor.TestTools.CodeCoverage.CoveragePreferences");
+        if (preferencesType == null) throw new System.InvalidOperationException("Code Coverage package is not loaded");
+        var preferences = preferencesType.GetProperty("instance").GetValue(null);
+        var setter = preferencesType.GetMethod("SetString");
+        var getter = preferencesType.GetMethod("GetString");
+        var scope = System.Enum.Parse(setter.GetParameters()[2].ParameterType, "Project");
+        var result = new System.Collections.Generic.Dictionary<string, string>();
+    '''
+    for key in keys:
+        code += f'result[{json.dumps(key)}] = (string)getter.Invoke(preferences, new object[] {{ {json.dumps(key)}, "", scope }});\n'
+    if values is not None:
+        for key in keys:
+            code += f'setter.Invoke(preferences, new object[] {{ {json.dumps(key)}, {json.dumps(values[key])}, scope }});\n'
+    result = call(port, "execute_code", {"action": "execute", "code": code + "return result;"}).get("result")
+    if not isinstance(result, dict) or set(result) != set(keys):
+        raise RuntimeError("Could not read the live coverage preferences")
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("mode", choices=["editmode", "playmode"])
@@ -171,6 +171,7 @@ def main():
     parser.add_argument("--categories", default="")
     parser.add_argument("--timeout", type=int, default=600)
     parser.add_argument("--job", help="Resume monitoring an existing job after transport interruption")
+    parser.add_argument("--coverage-path", help="Require coverage instrumentation for a fresh coverage run")
     args = parser.parse_args()
     root = pathlib.Path(args.project).resolve()
     info = call(args.port, "get_project_info")
@@ -181,17 +182,35 @@ def main():
         ensure_editor_compiled(args.port)
         refresh_test_domain(args.port)
     ensure_editor_compiled(args.port)
+    if args.coverage_path and not args.job:
+        instrumentation = call(args.port, "execute_code", {"action": "execute", "code":
+            "return UnityEngine.TestTools.Coverage.enabled && "
+            "UnityEditor.Compilation.CompilationPipeline.codeOptimization == UnityEditor.Compilation.CodeOptimization.Debug;"})
+        if instrumentation.get("result") is not True:
+            raise RuntimeError("Enable Code Coverage and Editor Debug mode before collecting coverage")
     def fingerprints():
-        return {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest()
-                for folder in ("Assets/Runtime", "Assets/Scripts", "Assets/Tests") for p in (root / folder).rglob("*.cs")}
+        return source_fingerprints(root)
     source_hashes = fingerprints()
     output = root / "Logs" / "codex-tests"
     output.mkdir(parents=True, exist_ok=True)
     receipt = output / f"{args.mode}-mcp-sources.json"
     editor_settings = root / "ProjectSettings/EditorSettings.asset"
     settings_backup = output / f"{args.mode}-editor-settings-before.asset"
+    coverage_backup = output / f"{args.mode}-coverage-preferences.json"
     if not args.job:
+        if coverage_backup.exists():
+            raise RuntimeError(f"Unrestored coverage preferences at {coverage_backup}; resume the previous job first")
         settings_backup.write_bytes(editor_settings.read_bytes())
+        if args.coverage_path:
+            coverage_backup.write_text(json.dumps(coverage_preferences(args.port)), encoding="utf-8")
+            path = pathlib.Path(args.coverage_path).resolve().as_posix()
+            try:
+                coverage_preferences(args.port, {"IncludeAssemblies": "NetworkStateManager",
+                    "PathsToInclude": "{ProjectPath}/Assets/Runtime/**", "Path": path, "HistoryPath": path})
+            except Exception:
+                coverage_preferences(args.port, json.loads(coverage_backup.read_text(encoding="utf-8")))
+                coverage_backup.unlink()
+                raise
     if args.job:
         source_hashes = json.loads(receipt.read_text(encoding="utf-8"))
         if fingerprints() != source_hashes:
@@ -200,9 +219,19 @@ def main():
     for key, value in [("assemblyNames", args.assemblies), ("groupNames", args.filter), ("categoryNames", args.categories)]:
         if value:
             params[key] = value.split(";")
-    job = {"job_id": args.job} if args.job else call(args.port, "run_tests", params)
     if not args.job:
         receipt.write_text(json.dumps(source_hashes, indent=2), encoding="utf-8")
+    try:
+        job = {"job_id": args.job} if args.job else call(args.port, "run_tests", params)
+    except Exception:
+        # A transport error may occur after dispatch. Restore only after observing
+        # that the framework is idle; otherwise keep the backup for --job recovery.
+        wait_for_editor_test_cleanup(args.port)
+        if coverage_backup.exists():
+            coverage_preferences(args.port, json.loads(coverage_backup.read_text(encoding="utf-8")))
+            coverage_backup.unlink()
+        restore_settings_file(editor_settings, settings_backup.read_bytes())
+        raise
     print(f"Unity {info['unityVersion']}: {root.name}, job {job['job_id']}", flush=True)
     deadline = time.monotonic() + args.timeout
     while time.monotonic() < deadline:
@@ -215,6 +244,9 @@ def main():
         (output / f"{args.mode}-mcp-results.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
         if result["status"] not in ("running", "queued"):
             wait_for_editor_test_cleanup(args.port)
+            if coverage_backup.exists():
+                coverage_preferences(args.port, json.loads(coverage_backup.read_text(encoding="utf-8")))
+                coverage_backup.unlink()
             restore_settings_file(editor_settings, settings_backup.read_bytes())
             ensure_editor_compiled(args.port)
             if fingerprints() != source_hashes:

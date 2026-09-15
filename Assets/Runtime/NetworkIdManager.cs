@@ -127,16 +127,5 @@ namespace NSM
             }
         }
 
-        private string GetHierarchyPath(GameObject obj)
-        {
-            string path = obj.transform.GetSiblingIndex().ToString();
-            Transform current = obj.transform;
-            while (current.parent != null)
-            {
-                current = current.parent;
-                path = current.GetSiblingIndex().ToString() + "/" + path;
-            }
-            return path;
-        }
     }
 }

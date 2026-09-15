@@ -153,6 +153,7 @@ namespace NSM.Tests
         {
             IntegrationTestGameStateDTO stateDTO = (IntegrationTestGameStateDTO)state;
             stateDTO.score = score;
+            state = stateDTO;
         }
 
         private void NetworkStateManager_OnApplyState(IGameState state)
@@ -327,6 +328,9 @@ namespace NSM.Tests
             }
 
             Assert.AreEqual(20, score);
+            var manager = (GameStateManager)typeof(NetworkStateManager).GetField("gameStateManager", BindingFlags.Instance | BindingFlags.NonPublic)
+                .GetValue(networkStateManager);
+            Assert.That(((IntegrationTestGameStateDTO)manager.GetStateFrame(20).GameState).score, Is.EqualTo(20));
             Assert.That(player0GO.transform.position.y, Is.EqualTo(199.176f).Within(0.001));
             Assert.AreEqual(originalY1 + 100f, player1GO.transform.position.y);  // +100, because this player will jump 10x during this run
         }

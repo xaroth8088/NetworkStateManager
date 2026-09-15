@@ -1,6 +1,6 @@
 # Hardening scope and verification
 
-Reviewed: 2026-09-13
+Reviewed: 2026-09-14
 
 NetworkStateManager is a standalone prerelease library. The public behavior and migration requirements are in [README.md](README.md). This record describes implemented safeguards and actual standalone checks; a passing suite is not a claim that every game, network or hardware combination is verified.
 
@@ -11,11 +11,23 @@ NetworkStateManager is a standalone prerelease library. The public behavior and 
 - Exact post-frame rollback state, reproducible callback tick/RNG context, replayed event bookkeeping and frame confirmation for external effects.
 - Explicit history-reset reconstruction and terminal simulation faults when bounded recovery cannot proceed.
 - Scene-scoped initial object IDs, dynamic identity registration and captured physics state.
-- Supported Unity runners that check project/version, compilation, nonempty discovery, unique results and unchanged C# fingerprints, with cleanup and PlayMode reload verification.
+- Supported Unity runners that check project/version, compilation, nonempty discovery and unique results, with cleanup and PlayMode reload verification. The combined coverage runner checks unchanged source, configuration, dependencies, fixtures and tooling, including additions/removals.
 
 Manual physics still disables the native automatic-transform-sync flag before explicit stepping. Unity 6000.6 deprecates that flag but retains its native setter; calling `SyncTransforms()` once would not turn automatic synchronization off. The one-statement warning suppression in [PhysicsManager.cs](Assets/Runtime/PhysicsManager.cs) preserves this requirement. `InitPhysics_SetsCorrectPhysicsSettings` enables the flag before asserting that initialization disables it.
 
 ## Current standalone verification
+
+The [September 14 library receipt](docs/verification-2026-09-14-library.json) records **266 EditMode, 10 PlayMode and 33 tooling tests passed**, with zero failures/skips in the final runs. Both Unity suites used the supported open-Editor runner in Unity **6000.6.0f1** on Windows. Its **86 matching verification fingerprints include 61 C# sources**. The receipt preserves test names, source/configuration hashes, result hashes, coverage-report hashes and resolved failures encountered during development.
+
+Measured runtime coverage is **2,216/2,216 sequence points and 262/262 methods (100%)**, restricted to executable source in the `NetworkStateManager` assembly under `Assets/Runtime`. Generated serializer/RPC code, test assemblies and external dependencies are outside this scope. **Branch coverage is unavailable** because Unity emitted no branch instrumentation. The coverage command now fails below 100% of measured runtime sequence points or methods and requires valid, nonempty, passing receipts from both test modes.
+
+The new BDD fixtures cover configuration boundaries, identity allocation/restoration, input admission and retention, malformed serialization, deterministic binary-patch round trips, replay, confirmation, recovery and faults. Actual NGO loopback tests exercise startup, forwarded input, events, full snapshots, deltas and baseline recovery. The complete getting-started example is compiled and exercised by a host/client test. A separate fixture still verifies real rigidbody stepping. Handler fault injection and independent guard-layer tests establish their specific logic, not wire-delivery behavior.
+
+The project now contains the library and standalone test harness, with current stable dependency versions and pinned tool releases documented in [dependencies](docs/dependencies.md). Unused demo content, input assets, IDE setup, tracked user settings, the global Inspector override and the generic CRC catalog were removed. The demo's XML documentation was retained under `docs/third-party`; retained asset GUIDs are unchanged. The distributable package includes its license and third-party notices. Package restore, usage-example synchronization and local Markdown links were checked.
+
+The receipt does not establish closed-project batch execution, external CI, independent physics worlds or cross-machine determinism. The native NUnit result validator has standalone failure tests; executing that runner profile requires a separate receipt. Historical receipts below remain unchanged.
+
+## September 13 verification
 
 The [September 13 receipt](docs/verification-2026-09-13.json) preserves **164 EditMode and 3 PlayMode passes**, with zero failures/skips, **56 matching C# fingerprints** in each suite and **20 passing standalone tooling tests**. These results use the supported runners in Unity 6000.6.0f1 on Windows. The public receipt includes unique test names, source hashes and original result hashes without private consumer paths. This is local standalone evidence; it does not establish other hardware, native platform services or every consumer's physics behavior.
 
@@ -41,7 +53,7 @@ Per-peer pending capacity is now configured independently (`maxQueuedMessagesPer
 
 The supported MCP runner restores only its two owned Editor settings fields through an atomic file replacement, with fresh reads and at most five contention retries. Already-correct settings are not written; persistent failures remain fatal. The [standalone tooling receipt](docs/verification-2026-09-08-runner-cleanup.json) records 17 passing runner cases, including unrelated-field preservation and permanent failure. Runtime C# is unchanged; full candidate/CI evidence remains separate.
 
-## Current standalone suites
+## September 8 standalone suites
 
 The [current supported-runner receipt](docs/verification-2026-09-08-current-suites.json) records 164 EditMode and 3 PlayMode passes, zero failures/skips, 56 matching C# source fingerprints, and 17 tooling passes. These runs use the observed reload, positive compiler and atomic settings-restoration gates. Earlier receipts remain historical evidence; native transports, physical peers and external CI remain separate.
 

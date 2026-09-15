@@ -10,10 +10,15 @@
   },
   "changelogUrl": "https://github.com/xaroth8088/NetworkStateManager/blob/main/CHANGELOG.md",
   "dependencies": {
-    "com.unity.netcode.gameobjects": "2.13.0",
-    "com.unity.collections": "2.5.3"
+    "com.unity.netcode.gameobjects": "2.13.2",
+    "com.unity.collections": "6.6.0",
+    "com.unity.modules.physics": "1.0.0"
   },
   "documentationUrl": "https://github.com/xaroth8088/NetworkStateManager",
-  "keywords": ["physics", "networking", "client-side prediction"],
+  "keywords": [
+    "physics",
+    "networking",
+    "client-side prediction"
+  ],
   "license": "MIT"
 }

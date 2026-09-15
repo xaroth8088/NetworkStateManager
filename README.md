@@ -4,9 +4,20 @@ A standalone, prerelease open-source Unity library for server-authoritative game
 
 ## Requirements and installation
 
-The development project uses Unity **6000.6.0f1**. The runtime package is `Assets/Runtime`, version **0.1.0-preview.1**, and requires NGO **2.13.0 or newer** for server-only RPC invocation permissions. See [package.json](Assets/Runtime/package.json) for dependencies and the project lockfile for the tested environment. Install MemoryPack using the scoped registry/dependency setup in this project's [manifest](Packages/manifest.json).
+The development project uses Unity **6000.6.0f1**. The runtime package is `Assets/Runtime`, version **0.1.0-preview.1**, with NGO **2.13.2** and Collections **6.6.0**. See [package.json](Assets/Runtime/package.json) for Unity dependencies and [the dependency record](docs/dependencies.md) for exact versions and upstream sources.
+
+1. Install [NuGetForUnity 4.5.0](https://github.com/GlitchEnzo/NuGetForUnity/releases/tag/v4.5.0) from `https://github.com/GlitchEnzo/NuGetForUnity.git?path=/src/NuGetForUnity#v4.5.0` in Unity's Package Manager.
+2. In **NuGet > Manage NuGet Packages**, install **MemoryPack 1.21.4**. This includes its core assembly and source generator. This project's [packages.config](Assets/packages.config) records the tested transitive versions. NSM uses unmanaged Unity values and does not require the optional MemoryPack.Unity extension.
+3. Add NSM using the Git URL below. If your own scripts are in an assembly definition, reference `NetworkStateManager` and `Unity.Netcode.Runtime`.
 
 For a Git UPM installation, use `https://github.com/xaroth8088/NetworkStateManager.git?path=Assets/Runtime` and pin the revision you intend to ship. The tests belong to this standalone project, outside the Runtime package.
+
+Continue with the [getting-started guide](docs/getting-started.md) for setup order, DTO examples, callback wiring, and common mistakes. For the standalone development project, restore NuGet packages before opening Unity:
+
+```powershell
+dotnet tool restore --configfile Assets/NuGet.config
+dotnet nugetforunity restore .
+```
 
 ## Starting a consumer
 
@@ -46,7 +57,7 @@ The library bounds the bytes handed to each custom input deserializer. Your `Net
 
 Normal frames advance `GameTick`, collect local inputs, reset the tick's random seed, apply scheduled events and inputs, invoke pre-physics callbacks, simulate physics, invoke post-physics callbacks, and capture the resulting state and applied event set. Gather device input in the appropriate Input System update and coalesce it for `OnGetInputs`. Simulation logic belongs in NSM's physics callbacks; unrelated Unity FixedUpdate logic is not replayed.
 
-`OnApplyInputs` receives changes present at that tick. Use `PredictInputForPlayer` for omitted players; prediction holds the latest authoritative input, including a baseline retained after pruning. `GetInputsForTick` returns an empty dictionary for unavailable ticks without creating history.
+`OnApplyInputs` receives changes present at that tick. Use `PredictInputForPlayer` for omitted players; prediction holds the latest authoritative input, including a baseline retained after pruning. Before any authoritative value exists, prediction returns a newly constructed instance of the registered input struct (`Activator.CreateInstance`); make that value your neutral input. `GetInputsForTick` returns an empty dictionary for unavailable ticks without creating history.
 
 During rollback, NSM restores the exact post-frame game and physics state of the frame being undone, invokes `OnRollbackEvents(events, stateAfterEvent)`, then restores its predecessor. The callback's `GameTick` and RNG seed refer to the frame being undone. Forward replay captures the events actually applied on that replay, so a later rewind undoes the replacement event set. `isReplaying` is true throughout restoration and forward replay and is reset in `finally`, even when a callback throws.
 
@@ -95,6 +106,7 @@ From this repository in PowerShell:
 ```powershell
 ./scripts/codex/unity-test.ps1 editmode -AssemblyNames NetworkStateManager.Tests
 ./scripts/codex/unity-test.ps1 playmode -AssemblyNames NetworkStateManager.PlayModeTests
+python -m unittest discover -s scripts/codex -p 'test_*.py'
 ```
 
 For an already-open Editor running Unity MCP, append `-McpPort <port>` to the same runner. It verifies project identity, rejects compiler errors/empty discovery, and records job results plus source fingerprints under `Logs/codex-tests`. EditMode covers admission, malformed input serialization, long retention, callback ordering/context, changing events, delta bases, and recovery. PlayMode exercises real NGO startup/transport and rigidbody stepping. See [HARDENING.md](HARDENING.md) for actual verification evidence and remaining limits.
@@ -102,3 +114,5 @@ For an already-open Editor running Unity MCP, append `-McpPort <port>` to the sa
 The MCP path waits for complete Test Framework cleanup before and after a job. Before either test mode it requests script compilation and observes the actual assembly-reload event, clearing runtime test caches retained by MCP's disabled domain reload. A discovered zero-test run is still a failure; the runner does not silently relabel or retry it. It atomically restores the two bridge-owned play-mode options after cleanup, with fresh reads and bounded contention retries and verifies every unique passed leaf against the summary, including duplicate-callback consistency. Run `python scripts/codex/test_unity_mcp_test.py` for the independent runner regression tests.
 
 Contributions and issue reports are welcome. Keep runtime policy reusable, add regression coverage for behavioral fixes, and keep the public contract independent of any private consumer.
+
+See [testing and coverage](docs/testing.md) for executable Given/When/Then scenarios and the combined coverage command. It requires 100% of measured runtime sequence points and methods, with complete passing test receipts. Branch instrumentation is unavailable in this Unity setup; a green test suite alone does not establish coverage.

@@ -1,4 +1,3 @@
-using InvertedTomato.Crc;
 using System;
 using System.IO;
 using Unity.Netcode;
@@ -22,14 +21,10 @@ namespace NSM
             byte[] baseStateArray = baseState.GetBinaryRepresentation();
             byte[] targetStateArray = targetState.GetBinaryRepresentation();
 
-            // CRC for the target
-            // TODO: minor optimization - a globally available instance of CrcAlgorithm, so that we're not creating/destroying them here
-            CrcAlgorithm crc = CrcAlgorithm.CreateCrc8();
-            crc.Append(targetStateArray);
-            targetStateCRC = crc.ToByteArray()[0];
+            targetStateCRC = Crc8.Compute(targetStateArray);
 
             // Create and store the patch
-            MemoryStream patchMs = new();
+            using MemoryStream patchMs = new();
             BsDiff.BinaryPatchUtility.Create(baseStateArray, targetStateArray, patchMs);
             _stateDiffBytes = (byte[])patchMs.ToArray().Clone();
         }
@@ -39,15 +34,13 @@ namespace NSM
             StateFrameDTO targetDTO = (StateFrameDTO)baseState.Clone();
             
             // Game state rehydration
-            MemoryStream baseMs = new(baseState.GetBinaryRepresentation());
-            MemoryStream patchedMs = new();
+            using MemoryStream baseMs = new(baseState.GetBinaryRepresentation());
+            using MemoryStream patchedMs = new();
             BsDiff.BinaryPatchUtility.Apply(baseMs, () => new MemoryStream(_stateDiffBytes), patchedMs);
             byte[] targetBytes = patchedMs.ToArray();
 
             // CRC check
-            var crc = CrcAlgorithm.CreateCrc8();
-            crc.Append(targetBytes);
-            if (targetStateCRC != crc.ToByteArray()[0])
+            if (targetStateCRC != Crc8.Compute(targetBytes))
             {
                 Debug.LogError("Incoming game state delta failed CRC check when applied");
                 throw new Exception("Incoming game state delta failed CRC check when applied");

@@ -429,12 +429,6 @@ namespace NSM
             }
             // NOTE: when we get here, we'll be at the _end_ of frame RealGameTick, and when we leave we'll be at the end of (serverNow + lag)
 
-            if (frameTick < LastAuthoritativeTick)
-            {
-                _networkStateManager.VerboseLog($"Asked to synchronize to before the last authoritative frame, so drop it.  Server tick: {frameTick} Last authoritative tick: {LastAuthoritativeTick} Server now: {serverNow}");
-                return;
-            }
-
             _networkStateManager.VerboseLog($"Resync with server.  Server sent state from the end of tick {frameTick} at server tick {serverNow}");
 
             TimeTravelToEndOf(frameTick - 1, newGameEventsBuffer);
@@ -511,23 +505,8 @@ namespace NSM
         {
             // We want to end this function as though the frame at targetTick just ran
 
-            // Safety
-            if (targetTick < 0)
-            {
-                targetTick = 0;
-            }
-
-            if (targetTick == GameTick)
-            {
-                _networkStateManager.VerboseLog("Asked to rewind to the frame we're already at, so skipping rewind.");
-                return;
-            }
-
-            if (targetTick > GameTick)
-            {
-                throw new Exception($"Asked to rewind to future tick at {targetTick}");
-            }
-
+            // The sole caller, TimeTravelToEndOf, clamps and validates the target
+            // and calls this helper only when targetTick < RealGameTick.
             _networkStateManager.VerboseLog($"Rewinding time until (end of) {targetTick}");
 
             // Undo frames until we get where we're going

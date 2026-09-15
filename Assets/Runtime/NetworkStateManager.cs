@@ -58,13 +58,10 @@ namespace NSM
 
         #region Runtime state
 
-        [SerializeProperty]
         private int RealGameTick { get => gameStateManager?.RealGameTick ?? -1; }    // This is the internal game tick, which keeps track of "now"
 
-        [SerializeProperty]
         public int GameTick { get => gameStateManager?.GameTick ?? -1; }    // Users of the library will get the tick associated with whatever frame is currently being processed, which might include frames that are being replayed
 
-        [SerializeProperty]
         public bool isReplaying { get => gameStateManager?.IsReplaying ?? false; }
 
         public bool IsRunning { get; private set; } = false;    // Have the server given us our initial state, so we're now good to go?
@@ -346,7 +343,6 @@ namespace NSM
             // before sending the initial gamestate
             // TODO: maybe NGO 2.x will make this simpler?
             await Awaitable.NextFrameAsync();
-            await Awaitable.MainThreadAsync();
 
             VerboseLog("Network State Manager starting up");
 
@@ -865,12 +861,11 @@ namespace NSM
                 (gameStateManager?.ReplayTicksThisUpdate ?? 0) <= (activeLimits?.maxReplayTicksPerUpdate ?? 1024) - 4 * (activeLimits?.historyTicks ?? 256) &&
                 rpcQueue.TryDequeue(out RPCQueueJob job))
             {
-                ulong? sender = job switch
-                {
-                    RPCQueueJobSetPlayerInputsServerRpc input => input.rpcParams.Receive.SenderClientId,
-                    RPCQueueJobRequestFullStateUpdateServerRpc request => request.rpcParams.Receive.SenderClientId,
-                    _ => null
-                };
+                ulong? sender = null;
+                if (job is RPCQueueJobSetPlayerInputsServerRpc input)
+                    sender = input.rpcParams.Receive.SenderClientId;
+                else if (job is RPCQueueJobRequestFullStateUpdateServerRpc request)
+                    sender = request.rpcParams.Receive.SenderClientId;
                 if (sender.HasValue)
                 {
                     processedRequests.TryGetValue(sender.Value, out int count);
